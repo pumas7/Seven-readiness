@@ -495,7 +495,14 @@
           "cada": 0,
           "prox": "2026-12-02",
           "antes": 7,
-          "log": []
+          "log": [
+            {
+              "fecha": "2026-11-30",
+              "autor": "Tucha",
+              "nota": "Me comunico con el jugador y el kinesiólgo, ambos me comenta que esta prácticamente sin dolor/sin molestias. Trabajando en el fortalecimiento y la idea es que esta semana ya comience con trotes en campos (club) con baja intensidad."
+            }
+          ],
+          "activa": false
         }
       ],
       "evolucion": [
@@ -549,6 +556,19 @@
           "resp": "",
           "plan": "",
           "creado": "2026-11-24T16:54:21.075Z"
+        },
+        {
+          "id": "e1796061751587",
+          "fecha": "2026-11-30",
+          "autor": "Tucha",
+          "fuente": "Staff Pumas 7s",
+          "contacto": "staff",
+          "dolor": "",
+          "hizo": "✔ check out diciembre: Me comunico con el jugador y el kinesiólgo, ambos me comenta que esta prácticamente sin dolor/sin molestias. Trabajando en el fortalecimiento y la idea es que esta semana ya comience con trotes en campos (club) con baja intensidad.",
+          "fisico": "",
+          "resp": "",
+          "plan": "",
+          "creado": "2026-11-30T18:02:31.587Z"
         }
       ],
       "adjuntos": [
