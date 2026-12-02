@@ -223,12 +223,17 @@
           "t": "Escribirle al kine",
           "con": "kine",
           "cada": 7,
-          "prox": "2026-11-26",
+          "prox": "2026-12-09",
           "log": [
             {
               "fecha": "2026-11-19",
               "autor": "jokin",
               "nota": "buena evolucion de campo, se le inflama si esta mucho tiempo en el club oparado"
+            },
+            {
+              "fecha": "2026-12-02",
+              "autor": "jokin",
+              "nota": ""
             }
           ]
         },
@@ -302,6 +307,19 @@
           "resp": "",
           "plan": "",
           "creado": "2026-11-24T13:53:06.170Z"
+        },
+        {
+          "id": "e1796226920371",
+          "fecha": "2026-12-02",
+          "autor": "jokin",
+          "fuente": "Staff Pumas 7s",
+          "contacto": "kine",
+          "dolor": "",
+          "hizo": "📞 Escribirle al kine",
+          "fisico": "",
+          "resp": "",
+          "plan": "",
+          "creado": "2026-12-02T15:55:20.371Z"
         }
       ],
       "adjuntos": [
@@ -725,6 +743,30 @@
           "fuente": "Kine provincial"
         }
       ]
+    },
+    {
+      "id": "c1796226572201",
+      "jugador": "Joaquin Pellandini",
+      "puesto": "BACKS",
+      "tipo": "isquio",
+      "lesion": "lesion en tendon gap de 1.5cm",
+      "region": "post",
+      "lado": "Izquierdo",
+      "fecha": "2026-11-28",
+      "bateria": "isquio",
+      "checks": {},
+      "pct": {},
+      "contacto": 0,
+      "previas": "",
+      "pron": "",
+      "recom": "",
+      "disp": false,
+      "restr": "",
+      "tests": {},
+      "umb": {},
+      "extra": [],
+      "estado": "activo",
+      "creado": "2026-12-02"
     }
   ]
 }
