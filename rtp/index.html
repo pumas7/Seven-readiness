@@ -1491,18 +1491,60 @@ async function leerRTPapi(token){
   if(!r.ok)throw new Error('No pude leer rtp.json ('+r.status+')');
   const j=await r.json();SHA=j.sha;return JSON.parse(b64d(j.content));
 }
-async function guardar(auto){
+/* Fusión: BASE = lo último que leímos/guardamos del repo. Si otro guardó en el medio,
+   se combinan los cambios campo por campo de cada caso. Si los dos tocaron el mismo campo, queda lo tuyo y se avisa. */
+let BASE=null;
+const snap=o=>JSON.parse(JSON.stringify(o));
+const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+function fusionar(base,mio,suyo){
+  const B=new Map((base?.casos||[]).map(c=>[c.id,c])),M=new Map((mio.casos||[]).map(c=>[c.id,c])),S=new Map((suyo?.casos||[]).map(c=>[c.id,c]));
+  const out=[],choques=[],deEl=[];
+  const ids=[...M.keys()];for(const id of S.keys())if(!M.has(id))ids.push(id);
+  for(const id of ids){
+    const b=B.get(id),m=M.get(id),t=S.get(id);
+    if(m&&t){
+      if(!b){out.push(m);continue}
+      const r={},ks=new Set([...Object.keys(b),...Object.keys(m),...Object.keys(t)]);
+      for(const k of ks){
+        const cm=!eq(m[k],b[k]),ct=!eq(t[k],b[k]);
+        if(cm&&ct&&!eq(m[k],t[k])){r[k]=m[k];choques.push(`${m.jugador||t.jugador} (${k})`)}
+        else{const v=cm?m[k]:t[k];if(v!==undefined)r[k]=v}
+      }
+      if(!eq(t,b))deEl.push(t.jugador);
+      out.push(r);
+    }else if(m){ // el otro lo borró (o es nuevo mío)
+      if(!b||!eq(m,b))out.push(m);
+    }else if(t){ // nuevo del otro, o lo borré yo
+      if(!b){out.push(t);deEl.push(t.jugador)}else if(!eq(t,b))out.push(t);
+    }
+  }
+  return {datos:{...suyo,...mio,casos:out},choques,deEl:[...new Set(deEl.filter(Boolean))]};
+}
+async function guardar(auto,intento=0){
   if(DEMO){try{localStorage.setItem(DEMO_KEY,JSON.stringify(RTP))}catch(e){}
     if(!auto){DIRTY=false;$('#btnSave').disabled=true;msg('Guardado en este navegador (modo demo).')}return}
   const token=getToken();if(!token){msg('Falta el token de GitHub.','error');return}
   try{
-    if(SHA===null){try{await leerRTPapi(token)}catch(e){}}
+    let aviso='';
+    if(SHA===null||intento>0){
+      const remoto=await leerRTPapi(token);
+      if(BASE&&!eq(remoto,BASE)){
+        const f=fusionar(BASE,RTP,remoto);
+        const sel=SEL;RTP=f.datos;SEL=caso(sel)?sel:(activos()[0]?.id||null);
+        aviso=(f.deEl.length?' Se sumaron los cambios de tu compañero en '+f.deEl.join(', ')+'.':'')+
+              (f.choques.length?' Ojo: los dos cambiaron '+f.choques.join(', ')+' — quedó lo tuyo.':'');
+        try{renderCase();refresh()}catch(e){}
+      }
+    }
     const body={message:'RTP: actualizo casos',content:b64e(JSON.stringify(RTP,null,2)+'\n'),branch:'main'};if(SHA)body.sha=SHA;
     const r=await fetch(RTP_API,{method:'PUT',headers:{Authorization:'token '+token,Accept:'application/vnd.github+json','Content-Type':'application/json'},body:JSON.stringify(body)});
-    if(r.status===409||r.status===422){msg('Alguien más guardó primero. Recargá la página para no pisarle los cambios.','error');return}
+    if(r.status===409||r.status===422){
+      if(intento<2)return guardar(auto,intento+1);
+      msg('No pude juntar los cambios con los de tu compañero. Recargá la página.','error');return}
     if(r.status===401){try{localStorage.removeItem('gh_token')}catch(e){}msg('Token inválido: se borró, volvé a guardar para ingresarlo.','error');return}
     if(!r.ok){msg('Error al guardar ('+r.status+').','error');return}
-    SHA=(await r.json()).content.sha;DIRTY=false;$('#btnSave').disabled=true;msg('Cambios guardados en el repo.');
+    SHA=(await r.json()).content.sha;BASE=snap(RTP);DIRTY=false;$('#btnSave').disabled=true;
+    msg('Cambios guardados en el repo.'+aviso,aviso.includes('Ojo')?'error':'ok');
   }catch(e){msg('Error al guardar: '+e.message,'error')}
 }
 async function cargar(){
@@ -1514,7 +1556,7 @@ async function cargar(){
     const [c,d,p,rt,bt,gy]=await Promise.all([js('../carga.json'+v),js('../data.json'+v),js('../plan.json'+v),
       t?leerRTPapi(t).catch(()=>js(RAW+'rtp.json'+v)):js(RAW+'rtp.json'+v),js(RAW+'rtp_baterias.json'+v),js('../gimnasio.json'+v)]);
     if(!c)throw 0;
-    CARGA=c;DATA=d;PLAN=p;GYM=gy;RTP=rt||{version:1,casos:[]};
+    CARGA=c;DATA=d;PLAN=p;GYM=gy;RTP=rt||{version:1,casos:[]};RTP.casos=RTP.casos||[];BASE=snap(RTP);
     if(bt){BATERIAS={...(bt.baterias||{}),otra:{t:'Sin batería',tests:[]}};if(bt.lesiones)LESIONES={...LESIONES,...bt.lesiones}}
     RTP.casos=RTP.casos||[];
   }catch(e){
