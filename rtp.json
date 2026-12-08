@@ -556,11 +556,16 @@
           "t": "Escribirle al jugador",
           "con": "jugador",
           "cada": 14,
-          "prox": "2026-12-04",
+          "prox": "2026-12-22",
           "log": [
             {
               "fecha": "2026-11-20",
               "autor": "jokin",
+              "nota": ""
+            },
+            {
+              "fecha": "2026-12-08",
+              "autor": "Tucha",
               "nota": ""
             }
           ]
@@ -659,6 +664,19 @@
           "resp": "",
           "plan": "",
           "creado": "2026-12-01T20:31:25.144Z"
+        },
+        {
+          "id": "e1796736848821",
+          "fecha": "2026-12-08",
+          "autor": "Tucha",
+          "fuente": "Staff Pumas 7s",
+          "contacto": "jugador",
+          "dolor": "",
+          "hizo": "📞 Escribirle al jugador",
+          "fisico": "",
+          "resp": "",
+          "plan": "",
+          "creado": "2026-12-08T13:34:08.821Z"
         }
       ],
       "adjuntos": [
