@@ -7465,6 +7465,161 @@
    ],
    "autor": "jokin",
    "fecha": "2026-12-10T12:13:54.445Z"
+  },
+  "Sem 21 Post CT|4|cor": {
+   "datos": [
+    {
+     "jugador": "GREGO",
+     "items": [
+      {
+       "id": "A1",
+       "ej": "ISOS 1LS EN PARED",
+       "dosis": "3 X 15\""
+      },
+      {
+       "id": "FINISHER",
+       "ej": "BFR PRENSA",
+       "dosis": "120KG"
+      }
+     ]
+    },
+    {
+     "jugador": "MARTI",
+     "items": [
+      {
+       "id": "A1",
+       "ej": "ISOS 1LS EN PARED",
+       "dosis": "4 X 15\""
+      },
+      {
+       "id": "FINISHER",
+       "ej": "BFR PRENSA",
+       "dosis": "40KG"
+      }
+     ]
+    },
+    {
+     "jugador": "ALVA",
+     "items": []
+    },
+    {
+     "jugador": "JOYA",
+     "items": []
+    },
+    {
+     "jugador": "PELLAN",
+     "items": [
+      {
+       "id": "A1",
+       "ej": "I-Y-T REVERSO",
+       "dosis": "4 X 3\"+3\"X3"
+      },
+      {
+       "id": "F1",
+       "ej": "MOVILIDAD OH COMPLETA C SB",
+       "dosis": "4 X 10"
+      },
+      {
+       "id": "F2",
+       "ej": "ROT INT/EXT CODO 90",
+       "dosis": "4 X 3\" + 3\"X3"
+      },
+      {
+       "id": "F3",
+       "ej": "EXCENTRICOS + COLGADO",
+       "dosis": "4 X 6 + 20\""
+      }
+     ]
+    }
+   ],
+   "base": [
+    {
+     "jugador": "GREGO",
+     "items": [
+      {
+       "id": "A1",
+       "ej": "ISOS 1LS EN PARED",
+       "dosis": "3 X 15\""
+      },
+      {
+       "id": "FINISHER",
+       "ej": "BFR PRENSA",
+       "dosis": "120KG"
+      }
+     ]
+    },
+    {
+     "jugador": "MARTI",
+     "items": [
+      {
+       "id": "A1",
+       "ej": "ISOS 1LS EN PARED",
+       "dosis": "4 X 15\""
+      },
+      {
+       "id": "FINISHER",
+       "ej": "BFR PRENSA",
+       "dosis": "40KG"
+      }
+     ]
+    },
+    {
+     "jugador": "ALVA",
+     "items": [
+      {
+       "id": "A1",
+       "ej": "APOYO FACIAL A 1 BR C/PESO",
+       "dosis": "4 X 15\""
+      },
+      {
+       "id": "F1",
+       "ej": "Y - T - W",
+       "dosis": "3 X 6"
+      },
+      {
+       "id": "F2",
+       "ej": "ROT EXT C/SB CODO PEGADO",
+       "dosis": "4 X 20\""
+      },
+      {
+       "id": "F2",
+       "ej": "BFR IT 90 GRADOS",
+       "dosis": ""
+      }
+     ]
+    },
+    {
+     "jugador": "JOYA",
+     "items": []
+    },
+    {
+     "jugador": "PELLAN",
+     "items": [
+      {
+       "id": "A1",
+       "ej": "I-Y-T REVERSO",
+       "dosis": "4 X 3\"+3\"X3"
+      },
+      {
+       "id": "F1",
+       "ej": "MOVILIDAD OH COMPLETA C SB",
+       "dosis": "4 X 10"
+      },
+      {
+       "id": "F2",
+       "ej": "ROT INT/EXT CODO 90",
+       "dosis": "4 X 3\" + 3\"X3"
+      },
+      {
+       "id": "F3",
+       "ej": "EXCENTRICOS + COLGADO",
+       "dosis": "4 X 6 + 20\""
+      }
+     ]
+    }
+   ],
+   "autor": "jokin",
+   "fecha": "2026-12-10T12:14:07.053Z"
   }
  },
  "bajas": {
