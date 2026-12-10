@@ -6820,6 +6820,344 @@
    ],
    "autor": "jokin",
    "fecha": "2026-12-10T12:12:49.978Z"
+  },
+  "Sem 21 Post CT|2|cor": {
+   "datos": [
+    {
+     "jugador": "GREGO",
+     "items": [
+      {
+       "id": "A1",
+       "ej": "ISOS 1LS EN PARED",
+       "dosis": "3 X 20\" *(progresar tiempo) · BANDA VERDE"
+      },
+      {
+       "id": "FINISHER",
+       "ej": "BFR CCA",
+       "dosis": ""
+      }
+     ]
+    },
+    {
+     "jugador": "MARTI",
+     "items": [
+      {
+       "id": "A1",
+       "ej": "ISOS 1LS EN PARED",
+       "dosis": "4 X 20\" · *(progresar tiempo)"
+      },
+      {
+       "id": "FINISHER",
+       "ej": "BFR CAMILLA CUADRICEPS",
+       "dosis": ""
+      }
+     ]
+    },
+    {
+     "jugador": "ALVA",
+     "items": [
+      {
+       "id": "A1",
+       "ej": "APOYO FACIAL A 1 BR C/PESO",
+       "dosis": "4 X 3-10\" X LADO"
+      },
+      {
+       "id": "F1",
+       "ej": "Y - T - W",
+       "dosis": "3 X 6"
+      },
+      {
+       "id": "F2",
+       "ej": "ROT EXT C/SB CODO PEGADO",
+       "dosis": "3 X 3\"+3\"X3"
+      }
+     ]
+    },
+    {
+     "jugador": "JOYA",
+     "items": [
+      {
+       "id": "A1",
+       "ej": "INVERSORES/EVERSORES C SB",
+       "dosis": "3x15+15"
+      },
+      {
+       "id": "F2",
+       "ej": "ISO PUSH RACK 1P",
+       "dosis": "3x3-10\" x lado"
+      },
+      {
+       "id": "F3",
+       "ej": "RECEP 1P",
+       "dosis": "3x5+5"
+      }
+     ]
+    },
+    {
+     "jugador": "PELLAN",
+     "items": [
+      {
+       "id": "A1",
+       "ej": "I-Y-T PARADO + PLANCHA 3 AP.",
+       "dosis": "4 X 3\"+3\"X3 / 3X3-10\" X LADO"
+      },
+      {
+       "id": "F1",
+       "ej": "PREDICADORES EN BANCO C BASTON",
+       "dosis": "4 X 10"
+      },
+      {
+       "id": "F2",
+       "ej": "ROT INT/EXT CODO 90",
+       "dosis": "4 X 3\" + 3\"X3"
+      },
+      {
+       "id": "F3",
+       "ej": "EXCENTRICOS + COLGADO",
+       "dosis": "4 X 6 + 20\""
+      }
+     ]
+    },
+    {
+     "jugador": "GARZA",
+     "items": [
+      {
+       "id": "A1",
+       "ej": "CURL JEFFERSON C KB + DEFICIT",
+       "dosis": "3x3 10KG"
+      },
+      {
+       "id": "A1",
+       "ej": "PLANCHA LAT DINAMICA SEPARANDO",
+       "dosis": "3X12+12"
+      },
+      {
+       "id": "F1",
+       "ej": "PALLOF ROTACIONAL ",
+       "dosis": "3X 6+6"
+      }
+     ]
+    },
+    {
+     "jugador": "JCM",
+     "items": [
+      {
+       "id": "A1",
+       "ej": "ISQUIO C/SB ARRODILLADO",
+       "dosis": "4 X 6+6"
+      },
+      {
+       "id": "F1",
+       "ej": "ISQUIO GHD  1P",
+       "dosis": "4 X15\"+15\""
+      },
+      {
+       "id": "F2",
+       "ej": "OBELISCOS",
+       "dosis": "X 6+6"
+      },
+      {
+       "id": "F3",
+       "ej": "NEURODINAMIA",
+       "dosis": "X 5+5"
+      }
+     ]
+    },
+    {
+     "jugador": "TOTO",
+     "items": [
+      {
+       "id": "A1",
+       "ej": "LACROSSE + TOALLA",
+       "dosis": "3 X 2' + 15"
+      },
+      {
+       "id": "F1",
+       "ej": "ARMADO DE ARCO A 1P (ARRASTRO BANDA)",
+       "dosis": "3 X 3 - 10\""
+      },
+      {
+       "id": "F2",
+       "ej": "ISO ISQUIO 90 PISO",
+       "dosis": "3 X 3-5\" (máxima)"
+      }
+     ]
+    }
+   ],
+   "base": [
+    {
+     "jugador": "GREGO",
+     "items": [
+      {
+       "id": "A1",
+       "ej": "ISOS 1LS EN PARED",
+       "dosis": "3 X 20\" *(progresar tiempo) · BANDA VERDE"
+      },
+      {
+       "id": "FINISHER",
+       "ej": "BFR CCA",
+       "dosis": ""
+      }
+     ]
+    },
+    {
+     "jugador": "MARTI",
+     "items": [
+      {
+       "id": "A1",
+       "ej": "ISOS 1LS EN PARED",
+       "dosis": "4 X 20\" · *(progresar tiempo)"
+      },
+      {
+       "id": "FINISHER",
+       "ej": "BFR CAMILLA CUADRICEPS",
+       "dosis": ""
+      }
+     ]
+    },
+    {
+     "jugador": "ALVA",
+     "items": [
+      {
+       "id": "A1",
+       "ej": "APOYO FACIAL A 1 BR C/PESO",
+       "dosis": "4 X 3-10\" X LADO"
+      },
+      {
+       "id": "F1",
+       "ej": "Y - T - W",
+       "dosis": "3 X 6"
+      },
+      {
+       "id": "F1",
+       "ej": "ISO PUSH CCA",
+       "dosis": ""
+      },
+      {
+       "id": "F2",
+       "ej": "ROT EXT C/SB CODO PEGADO",
+       "dosis": "3 X 3\"+3\"X3"
+      },
+      {
+       "id": "FINISHER",
+       "ej": "ISO 60",
+       "dosis": "3 X 10\""
+      }
+     ]
+    },
+    {
+     "jugador": "JOYA",
+     "items": [
+      {
+       "id": "A1",
+       "ej": "INVERSORES/EVERSORES C SB",
+       "dosis": "3x15+15"
+      },
+      {
+       "id": "F2",
+       "ej": "ISO PUSH RACK 1P",
+       "dosis": "3x3-10\" x lado"
+      },
+      {
+       "id": "F3",
+       "ej": "RECEP 1P",
+       "dosis": "3x5+5"
+      }
+     ]
+    },
+    {
+     "jugador": "PELLAN",
+     "items": [
+      {
+       "id": "A1",
+       "ej": "I-Y-T PARADO + PLANCHA 3 AP.",
+       "dosis": "4 X 3\"+3\"X3 / 3X3-10\" X LADO"
+      },
+      {
+       "id": "F1",
+       "ej": "PREDICADORES EN BANCO C BASTON",
+       "dosis": "4 X 10"
+      },
+      {
+       "id": "F2",
+       "ej": "ROT INT/EXT CODO 90",
+       "dosis": "4 X 3\" + 3\"X3"
+      },
+      {
+       "id": "F3",
+       "ej": "EXCENTRICOS + COLGADO",
+       "dosis": "4 X 6 + 20\""
+      }
+     ]
+    },
+    {
+     "jugador": "GARZA",
+     "items": [
+      {
+       "id": "A1",
+       "ej": "CURL JEFFERSON C KB + DEFICIT",
+       "dosis": "3x3 10KG"
+      },
+      {
+       "id": "A1",
+       "ej": "PLANCHA LAT DINAMICA SEPARANDO",
+       "dosis": "3X12+12"
+      },
+      {
+       "id": "F1",
+       "ej": "PALLOF ROTACIONAL ",
+       "dosis": "3X 6+6"
+      }
+     ]
+    },
+    {
+     "jugador": "JCM",
+     "items": [
+      {
+       "id": "A1",
+       "ej": "ISQUIO C/SB ARRODILLADO",
+       "dosis": "4 X 6+6"
+      },
+      {
+       "id": "F1",
+       "ej": "ISQUIO GHD  1P",
+       "dosis": "4 X15\"+15\""
+      },
+      {
+       "id": "F2",
+       "ej": "OBELISCOS",
+       "dosis": "X 6+6"
+      },
+      {
+       "id": "F3",
+       "ej": "NEURODINAMIA",
+       "dosis": "X 5+5"
+      }
+     ]
+    },
+    {
+     "jugador": "TOTO",
+     "items": [
+      {
+       "id": "A1",
+       "ej": "LACROSSE + TOALLA",
+       "dosis": "3 X 2' + 15"
+      },
+      {
+       "id": "F1",
+       "ej": "ARMADO DE ARCO A 1P (ARRASTRO BANDA)",
+       "dosis": "3 X 3 - 10\""
+      },
+      {
+       "id": "F2",
+       "ej": "ISO ISQUIO 90 PISO",
+       "dosis": "3 X 3-5\" (máxima)"
+      }
+     ]
+    }
+   ],
+   "autor": "jokin",
+   "fecha": "2026-12-10T12:13:19.427Z"
   }
  },
  "bajas": {
