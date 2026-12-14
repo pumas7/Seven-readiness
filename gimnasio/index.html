@@ -144,8 +144,9 @@ body.idle .staff,:fullscreen .staff{display:none!important}
 .semtab .cnota{background:rgba(229,72,77,.14);border:1px solid rgba(229,72,77,.5);border-radius:8px;padding:6px 8px;margin-bottom:8px;font-size:13px;line-height:1.35}
 .semtab .cnota b{color:#FF8A8D;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;display:block}
 .semtab .cnota.ok{opacity:.55;border-color:var(--line);background:transparent}
-.sed .r{display:grid;grid-template-columns:62px minmax(0,1.5fr) 48px minmax(0,.8fr) minmax(0,.9fr) 32px;gap:4px;margin-bottom:6px}
-.sed .r.hdr{margin-bottom:2px}
+.sed .r{display:grid;grid-template-columns:56px minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) 32px;grid-template-areas:"a e e e x" "s r r c c";gap:4px;margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.sed .r>:nth-child(1){grid-area:a}.sed .r>:nth-child(2){grid-area:e}.sed .r>:nth-child(3){grid-area:s}.sed .r>:nth-child(4){grid-area:r}.sed .r>:nth-child(5){grid-area:c}.sed .r>:nth-child(6){grid-area:x}
+.sed .r.hdr{margin-bottom:4px;padding-bottom:2px;row-gap:0}
 .sed .r.hdr span,.ed .player .row.hdr span{font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
 .sedprev{margin:20px 0 4px;font-family:var(--f-display);font-weight:800;font-size:17px;text-transform:uppercase;letter-spacing:.03em}
 .sedprev small{font-family:var(--f-body);font-weight:500;font-size:12px;color:var(--muted);text-transform:none;letter-spacing:0;margin-left:8px}
