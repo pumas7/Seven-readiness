@@ -102,6 +102,17 @@ body.idle .head .hcrest,:fullscreen .head .hcrest{display:flex}
 .player .ph{padding:clamp(10px,1vw,20px) clamp(14px,1.3vw,26px);font-family:var(--f-display);font-weight:800;font-size:var(--s-name);text-transform:uppercase;letter-spacing:.03em;display:flex;align-items:center;gap:10px;border-bottom:3px solid var(--gold)}
 .player .row{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,40%);gap:4px 12px;align-items:baseline;padding:calc(clamp(8px,.8vw,16px) * var(--k)) clamp(14px,1.3vw,26px);border-top:1px solid var(--line)}
 .player .row:first-of-type{border-top:0}
+/* correctivos: chip | ejercicio | series | reps | carga */
+.players:not(.ed) .player .row{grid-template-columns:calc(clamp(16px,1.3vw,26px) * var(--k) * 3) minmax(0,1fr) calc(clamp(18px,1.5vw,30px) * var(--k) * 1.8) minmax(0,22%) minmax(0,22%)}
+.player .row .nd{color:var(--muted);font-weight:400}
+.player .row .s,.player .row .r,.player .row .c{font-family:var(--f-display);font-weight:700;font-size:calc(clamp(18px,1.5vw,30px) * var(--k));color:var(--gold);text-align:right;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.player .row .s{text-align:center}
+.player .row .c{color:var(--sky)}
+.player .row.hdr{padding-top:6px;padding-bottom:4px;align-items:end}
+.player .row.hdr>*{font-family:var(--f-body);font-size:calc(clamp(10px,.75vw,14px) * var(--k));font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:right}
+.player .row.hdr>div:nth-child(2){text-align:left}
+.player .row.hdr>div:nth-child(3){text-align:center}
+.player .row.hdr+.row{border-top:0}
 .chip{font-family:var(--f-display);font-weight:800;font-size:calc(clamp(16px,1.3vw,26px) * var(--k));color:#04192A;background:var(--gold);border-radius:6px;padding:1px 8px;line-height:1.3;min-width:2.4em;text-align:center}
 .chip.fin{background:var(--sky)}
 .chip.none{background:transparent;border:1px solid var(--line);color:var(--muted)}
@@ -133,7 +144,12 @@ body.idle .staff,:fullscreen .staff{display:none!important}
 .semtab .cnota{background:rgba(229,72,77,.14);border:1px solid rgba(229,72,77,.5);border-radius:8px;padding:6px 8px;margin-bottom:8px;font-size:13px;line-height:1.35}
 .semtab .cnota b{color:#FF8A8D;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;display:block}
 .semtab .cnota.ok{opacity:.55;border-color:var(--line);background:transparent}
-.sed .r{display:grid;grid-template-columns:52px minmax(0,1fr) minmax(0,.8fr) auto;gap:4px;margin-bottom:6px}
+.sed .r{display:grid;grid-template-columns:62px minmax(0,1.5fr) 48px minmax(0,.8fr) minmax(0,.9fr) 32px;gap:4px;margin-bottom:6px}
+.sed .r.hdr{margin-bottom:2px}
+.sed .r.hdr span,.ed .player .row.hdr span{font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.sedprev{margin:20px 0 4px;font-family:var(--f-display);font-weight:800;font-size:17px;text-transform:uppercase;letter-spacing:.03em}
+.sedprev small{font-family:var(--f-body);font-weight:500;font-size:12px;color:var(--muted);text-transform:none;letter-spacing:0;margin-left:8px}
+.semtab .it .dz .cg{display:inline-block;margin-left:8px;color:var(--sky);font-weight:700}
 .sed input{width:100%;background:var(--panel-2);border:1px solid var(--line);border-radius:6px;padding:5px 6px;font-size:13px;color:var(--fg)}
 .sed .addrow{font-size:12.5px;padding:5px 8px}
 .sedbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:4px 0 10px}
@@ -190,7 +206,10 @@ body.idle .pdfbtn{visibility:hidden}
 /* edición */
 .ed input{width:100%;background:var(--panel-2);border:1px solid var(--line);border-radius:7px;padding:6px 8px;font-size:15px;min-width:0}
 .ed .ex,.ed .player .row{grid-template-columns:1fr 150px auto}
-.ed .player .row{grid-template-columns:62px 1fr 130px auto}
+.ed .player .row{grid-template-columns:54px minmax(0,1fr) 42px 74px 84px 32px;gap:4px 5px;padding-left:12px;padding-right:12px}
+.ed .player .row input{padding:6px 6px;font-size:14px}
+.ed .player .row.hdr{padding-top:6px;padding-bottom:0;border-top:0}
+.ed .player .row.hdr>*{text-align:left}
 .x{background:transparent;border:1px solid var(--line);border-radius:7px;width:32px;height:32px;cursor:pointer;color:var(--bad);font-size:16px}
 .addrow{display:block;width:100%;background:transparent;border:0;border-top:1px dashed var(--line);padding:10px;color:var(--sky);font-weight:600;cursor:pointer;font-size:14px}
 .savebar{position:sticky;bottom:env(safe-area-inset-bottom,0px);z-index:20;display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px 16px;background:#0B3150;border-top:2px solid var(--gold)}
@@ -261,6 +280,36 @@ const DIAS_ES=['domingo','lunes','martes','miércoles','jueves','viernes','sába
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const clone=o=>JSON.parse(JSON.stringify(o));
+/* correctivos: la dosis se ve y se edita como Series / Reps / Carga-intensidad.
+   Lo que viene de la hoja es texto libre ("4 X 6 (75%)"): se separa al vuelo. Si se edita desde el
+   tablero, el ítem guarda series/reps/carga y además la dosis armada, para que todo lo demás siga igual. */
+function parteDosis(d){
+  d=String(d||'').trim();if(!d)return{series:'',reps:'',carga:''};
+  const segs=d.split(/\s+·\s+/);let main=segs.shift();const carga=[];
+  main=main.replace(/\(([^)]*(?:%|kg|rir|rpe|rm)[^)]*)\)/gi,(m,x)=>{carga.push(x.trim());return ' '});
+  main=main.replace(/(^|\s)(\d+(?:[.,]\d+)?\s*(?:kg|%)|rir\s*-?\d+(?:\s*-\s*\d+)?|rpe\s*\d+(?:[.,]\d+)?)(?=\s|$)/gi,(m,a,x)=>{carga.push(x.trim());return ' '});
+  main=main.replace(/\s+/g,' ').trim();
+  let series='',reps='';const m=main.match(/^(\d+)\s*[xX×]\s*(.+)$/);
+  if(m){series=m[1];reps=m[2].trim()}else reps=main;
+  if(segs.length)reps=[reps,...segs].filter(Boolean).join(' · ');
+  return{series,reps,carga:carga.join(' ')};
+}
+const armarDosis=(s,r,c)=>{s=String(s||'').trim();r=String(r||'').trim();c=String(c||'').trim();return[s&&r?`${s} X ${r}`:(s||r),c].filter(Boolean).join(' · ')};
+const tienePartes=it=>it&&(it.series!==undefined||it.reps!==undefined||it.carga!==undefined);
+const partes=it=>tienePartes(it)?{series:it.series||'',reps:it.reps||'',carga:it.carga||''}:parteDosis(it?.dosis);
+/* para editar: agrega series/reps/carga y recuerda cómo venía */
+const conPartes=it=>{const p=partes(it);return{...it,...p,_d0:it.dosis||'',_p0:p,_x0:tienePartes(it)}};
+/* al guardar: si no tocaste series/reps/carga queda la dosis original tal cual (no cuenta como cambio) */
+function cerrarPartes(it){
+  const o={id:(it.id||'').trim().toUpperCase(),ej:(it.ej||'').trim()};
+  const p={series:(it.series||'').trim(),reps:(it.reps||'').trim(),carga:(it.carga||'').trim()};
+  const p0=it._p0;
+  if(p0&&p.series===(p0.series||'').trim()&&p.reps===(p0.reps||'').trim()&&p.carga===(p0.carga||'').trim()){
+    o.dosis=(it._d0||'').trim();if(it._x0)Object.assign(o,p);
+  }else{o.dosis=armarDosis(p.series,p.reps,p.carga);Object.assign(o,p)}
+  return o;
+}
+const srcHTML=(it,tag='span')=>{const p=partes(it),v=x=>x?esc(x):'<span class="nd">—</span>';return`<${tag} class="s">${v(p.series)}</${tag}><${tag} class="r">${v(p.reps)}</${tag}><${tag} class="c">${v(p.carga)}</${tag}>`};
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 
 let DATA=null, AJ={version:1,ajustes:{}}, SHA=null, DEMO=false;
@@ -419,7 +468,7 @@ function corView(ps){
   if(!ps?.length)return `<div class="empty">No hay correctivos cargados para este día.</div>`;
   return `<div class="players">${ps.map(pl=>`<section class="player"><div class="ph"><span>${esc(pl.jugador)}</span>${notasDelDia(PLAN,DIA,pl.jugador).length?'<span class="nchip alarma staff" title="Tiene una nota para modificar este día">⚠ MODIFICAR</span>':notasVisibles(PLAN,pl.jugador).filter(n=>!n.dia).length?'<span class="nchip staff" title="Tiene nota para esta semana">NOTA</span>':''}<span class="pacts"><button class="pdfbtn" data-semana="${esc(pl.jugador)}" title="Ver toda la semana y la progresión">Semana</button><button class="pdfbtn" data-nota="${esc(pl.jugador)}" title="Dejar una nota para una semana siguiente">+ Nota</button><button class="pdfbtn" data-pdf="${esc(pl.jugador)}" title="Bajar sus correctivos de la semana en PDF">PDF ↓</button></span></div>
 
-    ${pl.items.length?pl.items.map(it=>`<div class="row"><span class="chip ${/^FIN/i.test(it.id)?'fin':it.id?'':'none'}">${esc(/^FIN/i.test(it.id)?'FIN':it.id||'·')}</span><div class="n">${esc(it.ej)}</div><div class="d">${esc(it.dosis)}</div></div>`).join('')
+    ${pl.items.length?'<div class="row hdr"><span></span><div>Ejercicio</div><div>Series</div><div>Reps</div><div>Carga / int.</div></div>'+pl.items.map(it=>`<div class="row"><span class="chip ${/^FIN/i.test(it.id)?'fin':it.id?'':'none'}">${esc(/^FIN/i.test(it.id)?'FIN':it.id||'·')}</span><div class="n">${esc(it.ej)}</div>${srcHTML(it,'div')}</div>`).join('')
       :`<div class="empty">Sin correctivo para este día.</div>`}</section>`).join('')}</div>`;
 }
 /* edición: inputs con data-path para volcar al estado */
@@ -432,7 +481,8 @@ function rutEdit(bl){
 }
 function corEdit(ps){
   return `<div class="players ed">${ps.map((pl,i)=>`<section class="player"><div class="ph" style="gap:8px">${inp(`${i}.jugador`,pl.jugador,'','Jugador')}<button class="x" data-del="p${i}" aria-label="Borrar jugador">✕</button></div>
-    ${pl.items.map((it,j)=>`<div class="row">${inp(`${i}.items.${j}.id`,it.id,'lab','A1')}${inp(`${i}.items.${j}.ej`,it.ej,'','Ejercicio')}${inp(`${i}.items.${j}.dosis`,it.dosis,'','Dosis')}<button class="x" data-del="p${i}.${j}" aria-label="Borrar ejercicio">✕</button></div>`).join('')}
+    <div class="row hdr"><span>Bloque</span><span>Ejercicio</span><span>Series</span><span>Reps</span><span>Carga / int.</span><span></span></div>
+    ${pl.items.map((it,j)=>`<div class="row">${inp(`${i}.items.${j}.id`,it.id,'lab','A1')}${inp(`${i}.items.${j}.ej`,it.ej,'','Ejercicio')}${inp(`${i}.items.${j}.series`,it.series,'','Series')}${inp(`${i}.items.${j}.reps`,it.reps,'','Reps')}${inp(`${i}.items.${j}.carga`,it.carga,'','Carga / int.')}<button class="x" data-del="p${i}.${j}" aria-label="Borrar ejercicio">✕</button></div>`).join('')}
     <button class="addrow" data-add="p${i}">+ Agregar ejercicio</button></section>`).join('')}
     <section class="player"><button class="addrow" style="border:0;padding:22px" data-add="jugador">+ Agregar jugador</button></section></div>`;
 }
@@ -521,7 +571,7 @@ $('#selDia').onchange=e=>setSel(PLAN,e.target.value);
 $('#vRut').onclick=()=>{if(EDIT)return;VISTA='rut';history.replaceState(null,'','#rutina');render()};
 $('#vCor').onclick=()=>{if(EDIT)return;VISTA='cor';history.replaceState(null,'','#correctivos');render()};
 $('#btnFull').onclick=async()=>{try{document.fullscreenElement?await document.exitFullscreen():await document.documentElement.requestFullscreen()}catch(e){toast('Este navegador no deja poner pantalla completa. Probá con F11.',true)}};
-$('#btnEdit').onclick=()=>{const d0=seccion(PLAN,DIA,VISTA).datos;EDIT=clone(VISTA==='cor'?conTodos(PLAN,DIA,d0):d0);$('#savebar').hidden=false;$('#btnEdit').disabled=true;
+$('#btnEdit').onclick=()=>{const d0=seccion(PLAN,DIA,VISTA).datos;EDIT=clone(VISTA==='cor'?conTodos(PLAN,DIA,d0):d0);if(VISTA==='cor')EDIT.forEach(p=>{p.items=p.items.map(conPartes)});$('#savebar').hidden=false;$('#btnEdit').disabled=true;
   $('#autor').value=ls.get('gym_autor')||'';$('#saveTxt').textContent='Editando '+(VISTA==='rut'?'la rutina':'los correctivos')+' del día '+DIA+'. Al guardar se actualiza en las dos pantallas.';render()};
 function salirEdicion(){EDIT=null;$('#savebar').hidden=true;$('#btnEdit').disabled=false;render()}
 $('#btnCancel').onclick=salirEdicion;
@@ -530,7 +580,7 @@ $('#btnSave').onclick=async()=>{
   // limpia filas vacías
   const yaEstaban=new Set((seccion(PLAN,DIA,VISTA).datos||[]).map(u=>nk(u.jugador)));
   const datos=VISTA==='rut'?EDIT.map(b=>({...b,items:b.items.filter(i=>i.ej.trim()||i.dosis.trim())})).filter(b=>b.items.length)
-                           :EDIT.map(p=>({...p,items:p.items.filter(i=>i.ej.trim()||i.dosis.trim())}))
+                           :EDIT.map(p=>({...p,items:p.items.map(cerrarPartes).filter(i=>i.ej||i.dosis)}))
                              // las tarjetas vacías que aparecen por estar en otros días no se graban, salvo que les cargues algo
                              .filter(p=>p.jugador.trim()&&(p.items.length||yaEstaban.has(nk(p.jugador))));
   const k=ajKey(PLAN,DIA,VISTA);const v={datos,base:seccion(PLAN,DIA,VISTA,true).datos,autor,fecha:new Date().toISOString()};
@@ -551,8 +601,8 @@ $('#screen').addEventListener('click',e=>{
     if(j===undefined||isNaN(j))EDIT.splice(i,1);else EDIT[i].items.splice(j,1);render()}
   if(add){
     if(add==='bloque')EDIT.push({id:'',items:[{ej:'',dosis:''}]});
-    else if(add==='jugador')EDIT.push({jugador:'',items:[{id:'A1',ej:'',dosis:''}]});
-    else{const i=+add.slice(1);EDIT[i].items.push(VISTA==='rut'?{ej:'',dosis:''}:{id:'',ej:'',dosis:''})}
+    else if(add==='jugador')EDIT.push({jugador:'',items:[{id:'A1',ej:'',dosis:'',series:'',reps:'',carga:''}]});
+    else{const i=+add.slice(1);EDIT[i].items.push(VISTA==='rut'?{ej:'',dosis:''}:{id:'',ej:'',dosis:'',series:'',reps:'',carga:''})}
     render()}
 });
 /* ---------- notas por jugador para semanas siguientes (gimnasio_notas.json) ---------- */
@@ -671,8 +721,8 @@ $('#notasLista').addEventListener('click',e=>{const h=e.target.closest('[data-nh
 $('#screen').addEventListener('click',e=>{const h=e.target.closest('[data-nhecha]');if(h&&!EDIT)marcarNota(h,true)});
 /* ---------- semana completa de un jugador y su progresión ---------- */
 let SEM_N=4,SEM_JUG=null,SEM_MODO='jug';
-function semanaJugador(jug){
-  const k=nk(jug),filas=[],bj=bajaDe(PLAN,jug);let pl=PLAN;
+function semanaJugador(jug,soloAnteriores){
+  const k=nk(jug),filas=[],bj=bajaDe(PLAN,jug);let pl=soloAnteriores?predecesor(PLAN):PLAN;
   // dado de baja: muestra las últimas semanas antes de la baja (lo que venía haciendo)
   if(bj)while(pl&&DATA.planes[pl].semana>=bj.semana)pl=predecesor(pl);
   while(pl&&filas.length<SEM_N){filas.push(pl);pl=predecesor(pl)}
@@ -681,7 +731,7 @@ function semanaJugador(jug){
   const itemsDe=(plan,d)=>{if(!DATA.planes[plan]?.dias?.[d])return null;const u=unidades(seccion(plan,d,'cor').datos,'cor');const kk=ks.find(x=>u.has(x));return kk?u.get(kk).items:[]};
   const clave=i=>nk(i.id)+'|'+nk(i.ej);
   const cap1=s=>s?s.charAt(0).toUpperCase()+s.slice(1).replace('miercoles','miércoles').replace('sabado','sábado'):'';
-  let h=`<div class="sedbar">${bj?`<span class="note">${esc(jug)} está de baja desde ${esc(bj.desde)}: se ven las últimas semanas antes de la baja.</span>`:`<button class="btn gold" data-sedit>✎ Editar la semana de ${esc(jug)} (${esc(PLAN)})</button><span class="note">Cambiás todos los días juntos; se guarda como ajuste del tablero, igual que Editar.</span>`}<span id="delBox" style="margin-left:auto;display:flex;gap:8px;align-items:center">${bajaDe(PLAN,jug)?`<span class="note">De baja desde ${esc(bajaDe(PLAN,jug).desde)}</span><button class="btn" data-breact="${esc(nk(bajaDe(PLAN,jug).jugador))}">↺ Reactivar</button>`:'<button class="btn danger" data-sdelj>🗑 Dar de baja</button>'}</span></div>`;
+  let h=soloAnteriores?'':`<div class="sedbar">${bj?`<span class="note">${esc(jug)} está de baja desde ${esc(bj.desde)}: se ven las últimas semanas antes de la baja.</span>`:`<button class="btn gold" data-sedit>✎ Editar la semana de ${esc(jug)} (${esc(PLAN)})</button><span class="note">Cambiás todos los días juntos; se guarda como ajuste del tablero, igual que Editar. Carga / intensidad es libre: 20 kg, 75%, RIR 2, banda roja…</span>`}<span id="delBox" style="margin-left:auto;display:flex;gap:8px;align-items:center">${bajaDe(PLAN,jug)?`<span class="note">De baja desde ${esc(bajaDe(PLAN,jug).desde)}</span><button class="btn" data-breact="${esc(nk(bajaDe(PLAN,jug).jugador))}">↺ Reactivar</button>`:'<button class="btn danger" data-sdelj>🗑 Dar de baja</button>'}</span></div>`;
   h+=`<div class="semtab"><table><thead><tr><th>Semana</th>${dias.map(d=>`<th>Día ${esc(d)}${p0.dias_semana?.[d]?' · '+esc(cap1(p0.dias_semana[d])):''}</th>`).join('')}</tr></thead><tbody>`;
   filas.forEach((plan,ri)=>{
     const p=DATA.planes[plan],prev=filas[ri+1];
@@ -695,13 +745,16 @@ function semanaJugador(jug){
       h+='<td>'+cnH+it.map(i=>{
         const o=om.get(clave(i)),cls=old===null?'':!o?'new':nk(o.dosis)!==nk(i.dosis)?'chg':'';
         const fin=/^FIN/i.test(i.id);
-        return `<div class="it ${cls}"><span class="chip ${fin?'fin':i.id?'':'none'}">${esc(fin?'FIN':i.id||'·')}</span><span class="ej">${esc(i.ej)}${cls==='new'?'<em class="mk">nuevo</em>':''}</span><span class="dz">${esc(i.dosis)||'—'}${cls==='chg'?`<em class="mk">antes: ${esc(o.dosis||'—')}</em>`:''}</span></div>`;
+        const pp=partes(i),sr=pp.series&&pp.reps?`${pp.series} × ${pp.reps}`:(pp.series||pp.reps);
+        return `<div class="it ${cls}"><span class="chip ${fin?'fin':i.id?'':'none'}">${esc(fin?'FIN':i.id||'·')}</span><span class="ej">${esc(i.ej)}${cls==='new'?'<em class="mk">nuevo</em>':''}</span><span class="dz">${esc(sr)||'—'}${pp.carga?`<b class="cg">${esc(pp.carga)}</b>`:''}${cls==='chg'?`<em class="mk">antes: ${esc(o.dosis||'—')}</em>`:''}</span></div>`;
       }).join('')+'</td>';
     });
     h+='</tr>';
   });
   h+='</tbody></table></div>';
+  if(soloAnteriores&&!filas.length)return '<p class="note" style="margin-top:8px">No hay semanas anteriores en la hoja.</p>';
   if(pl)h+=`<p style="margin-top:12px"><button class="btn" data-semmas>Ver 4 semanas más</button></p>`;
+  if(soloAnteriores)return h;
   const sems=new Set(filas.map(f=>DATA.planes[f].semana));
   const ns=NOTAS.notas.filter(n=>nnN(n.jugador)===nnN(jug)&&sems.has(n.semana)).sort((a,b)=>b.semana-a.semana);
   if(ns.length)h+=`<div class="spanel" style="margin-top:12px"><h3>Notas de estas semanas</h3><ul>${ns.map(n=>`<li><b>Sem ${n.semana}</b>${diaTxt(n)} ${esc(n.texto)}<small>${notaHecha(n)?'✓ hecha · ':'pendiente · '}${esc(n.autor||'')}</small></li>`).join('')}</ul></div>`;
@@ -752,12 +805,14 @@ function semanaEditor(){
     ${!DEMO&&!ls.get('gh_token')?'<input id="tok" type="password" placeholder="Token de GitHub (el de Carga)" aria-label="Token de GitHub" style="width:230px">':''}
     <button class="btn ghost" data-scancel>Descartar</button><button class="btn gold" data-ssave>Guardar semana</button></div>
     <div class="semtab sed"><table><thead><tr>${dias.map(d=>`<th>Día ${esc(d)}${p.dias_semana?.[d]?' · '+esc(cap1(p.dias_semana[d])):''}</th>`).join('')}</tr></thead><tbody><tr class="actual">
-    ${dias.map(d=>`<td>${cn(d)}${(SED.dias[d]||[]).map((it,j)=>`<div class="r"><input data-sp="${d}.${j}.id" value="${esc(it.id)}" placeholder="A1" aria-label="Etiqueta"><input data-sp="${d}.${j}.ej" value="${esc(it.ej)}" placeholder="Ejercicio" aria-label="Ejercicio"><input data-sp="${d}.${j}.dosis" value="${esc(it.dosis)}" placeholder="Dosis" aria-label="Dosis"><button class="x" data-sdel="${d}.${j}" aria-label="Borrar ejercicio">✕</button></div>`).join('')}
-      <button class="addrow" data-sadd="${d}">+ Agregar ejercicio</button></td>`).join('')}</tr></tbody></table></div>`;
+    ${dias.map(d=>`<td>${cn(d)}<div class="r hdr"><span>Bloque</span><span>Ejercicio</span><span>Series</span><span>Reps</span><span>Carga / int.</span><span></span></div>${(SED.dias[d]||[]).map((it,j)=>`<div class="r"><input data-sp="${d}.${j}.id" value="${esc(it.id)}" placeholder="A1" aria-label="Bloque"><input data-sp="${d}.${j}.ej" value="${esc(it.ej)}" placeholder="Ejercicio" aria-label="Ejercicio"><input data-sp="${d}.${j}.series" value="${esc(it.series)}" placeholder="—" aria-label="Series"><input data-sp="${d}.${j}.reps" value="${esc(it.reps)}" placeholder="—" aria-label="Repeticiones"><input data-sp="${d}.${j}.carga" value="${esc(it.carga)}" placeholder="—" aria-label="Carga o intensidad"><button class="x" data-sdel="${d}.${j}" aria-label="Borrar ejercicio">✕</button></div>`).join('')}
+      <button class="addrow" data-sadd="${d}">+ Agregar ejercicio</button></td>`).join('')}</tr></tbody></table></div>
+    <h3 class="sedprev">Semanas anteriores de ${esc(SED.jug)} <small>solo para ver, no se editan</small></h3>
+    ${semanaJugador(SED.jug,true)}`;
 }
 function editarSemana(jug){
   const k=nk(jug),p=DATA.planes[PLAN];SED={jug,dias:{}};
-  Object.keys(p.dias).forEach(d=>{SED.dias[d]=clone(unidades(seccion(PLAN,d,'cor').datos,'cor').get(k)?.items||[])});
+  Object.keys(p.dias).forEach(d=>{SED.dias[d]=clone(unidades(seccion(PLAN,d,'cor').datos,'cor').get(k)?.items||[]).map(conPartes)});SEM_N=4;
   $('#semSub').textContent='Editá los correctivos de toda la semana. Lo que dejes vacío se borra de ese día.';
   $('#semBody').innerHTML=semanaEditor();
 }
@@ -765,7 +820,7 @@ async function guardarSemana(eliminar){
   const autor=($('#sedAut')?.value??ls.get('gym_autor')??'').trim();ls.set('gym_autor',autor);
   const k=nk(SED.jug),fecha=new Date().toISOString();PEND.set={};PEND.del=[];
   for(const d of Object.keys(SED.dias)){
-    const items=SED.dias[d].map(i=>({id:(i.id||'').trim().toUpperCase(),ej:(i.ej||'').trim(),dosis:(i.dosis||'').trim()})).filter(i=>i.ej||i.dosis);
+    const items=SED.dias[d].map(cerrarPartes).filter(i=>i.ej||i.dosis);
     const cur=clone(seccion(PLAN,d,'cor').datos),ix=cur.findIndex(u=>nk(u.jugador)===k);
     const antes=ix>=0?cur[ix].items:[];
     // al eliminar, también cuenta un jugador que está en el día sin ejercicios (fila vacía en la hoja)
@@ -815,7 +870,7 @@ $('#semBody').addEventListener('click',e=>{
   if(e.target.closest('[data-sdelsi]')){const b=e.target.closest('button');b.disabled=true;eliminarJugador().finally(()=>{b.disabled=false});return}
   if(!SED)return;const b=e.target.closest('button');if(!b)return;
   if(b.dataset.sdel){const [d,j]=b.dataset.sdel.split('.');SED.dias[d].splice(+j,1);$('#semBody').innerHTML=semanaEditor()}
-  else if(b.dataset.sadd){const d=b.dataset.sadd;(SED.dias[d]=SED.dias[d]||[]).push({id:'',ej:'',dosis:''});$('#semBody').innerHTML=semanaEditor()}
+  else if(b.dataset.sadd){const d=b.dataset.sadd;(SED.dias[d]=SED.dias[d]||[]).push({id:'',ej:'',dosis:'',series:'',reps:'',carga:''});$('#semBody').innerHTML=semanaEditor()}
   else if('scancel' in b.dataset){SED=null;abrirSemana(SEM_JUG)}
   else if('ssave' in b.dataset){b.disabled=true;guardarSemana().finally(()=>{b.disabled=false})}
 });
@@ -827,7 +882,7 @@ function abrirSemana(jug){SEM_MODO='jug';SED=null;
   $('#semBody').innerHTML=semanaJugador(jug);$('#semModal').hidden=false;
 }
 $('#screen').addEventListener('click',e=>{const b=e.target.closest('[data-semana]');if(b&&!EDIT){SEM_N=4;abrirSemana(b.dataset.semana)}});
-$('#semBody').addEventListener('click',e=>{if(e.target.closest('[data-semmas]')){SEM_N+=4;$('#semBody').innerHTML=SEM_MODO==='rut'?semanaRutina():semanaJugador(SEM_JUG)}});
+$('#semBody').addEventListener('click',e=>{if(e.target.closest('[data-semmas]')){SEM_N+=4;$('#semBody').innerHTML=SED?semanaEditor():SEM_MODO==='rut'?semanaRutina():semanaJugador(SEM_JUG)}});
 $('#semCerrar').onclick=()=>{$('#semModal').hidden=true};
 $('#semModal').addEventListener('click',e=>{if(e.target.id==='semModal')$('#semModal').hidden=true});
 addEventListener('keydown',e=>{if(e.key==='Escape')$('#semModal').hidden=true});
@@ -866,11 +921,11 @@ async function pdfJugador(nombre){
     doc.setDrawColor(...GOLD);doc.setLineWidth(.8);doc.line(M,y+1.8,W-M,y+1.8);y+=5;
     if(!pl||!pl.items.length){doc.setFont('helvetica','italic');doc.setFontSize(10);doc.setTextColor(120,135,150);doc.text('Sin correctivo este día.',M,y+5);y+=14;continue}
     alguno=true;
-    doc.autoTable({startY:y,margin:{left:M,right:M},head:[['','Ejercicio','Dosis']],
-      body:pl.items.map(it=>[/^FIN/i.test(it.id)?'FIN':(it.id||''),it.ej,it.dosis||'']),
+    doc.autoTable({startY:y,margin:{left:M,right:M},head:[['','Ejercicio','Series','Reps','Carga / int.']],
+      body:pl.items.map(it=>{const p=partes(it);return[/^FIN/i.test(it.id)?'FIN':(it.id||''),it.ej,p.series,p.reps,p.carga]}),
       theme:'grid',styles:{font:'helvetica',fontSize:10.5,cellPadding:2.6,lineColor:[221,231,240],lineWidth:.2,textColor:[11,26,43],valign:'middle'},
       headStyles:{fillColor:NAVY,textColor:255,fontStyle:'bold',fontSize:9},
-      columnStyles:{0:{cellWidth:15,halign:'center',fontStyle:'bold',fillColor:[255,247,209]},1:{fontStyle:'bold'},2:{cellWidth:62}}});
+      columnStyles:{0:{cellWidth:15,halign:'center',fontStyle:'bold',fillColor:[255,247,209]},1:{fontStyle:'bold'},2:{cellWidth:17,halign:'center'},3:{cellWidth:34},4:{cellWidth:34}}});
     y=doc.lastAutoTable.finalY+11;
   }
   if(!alguno){toast(`${nombre} no tiene correctivos en ${PLAN}.`,true);return}
