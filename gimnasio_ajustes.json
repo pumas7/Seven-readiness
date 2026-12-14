@@ -7620,6 +7620,204 @@
    ],
    "autor": "jokin",
    "fecha": "2026-12-10T12:14:09.821Z"
+  },
+  "Sem 22|1|cor": {
+   "datos": [
+    {
+     "jugador": "GREGO",
+     "items": [
+      {
+       "id": "A1",
+       "ej": "ISOS EN CCA",
+       "dosis": "3 X 45\""
+      },
+      {
+       "id": "F1",
+       "ej": "CONTROLES UNIPODALES",
+       "dosis": "3 X 4"
+      }
+     ]
+    },
+    {
+     "jugador": "MARTI",
+     "items": [
+      {
+       "id": "A1",
+       "ej": "ISOS EN CCA",
+       "dosis": "4 X 40\""
+      },
+      {
+       "id": "F1",
+       "ej": "ISOPUSH DE RODILLA",
+       "dosis": "3 X 3\"+3\"X 3"
+      }
+     ]
+    },
+    {
+     "jugador": "ALVA",
+     "items": [
+      {
+       "id": "A1",
+       "ej": "ROTACIONES CON KB",
+       "dosis": "3 X 5+5"
+      },
+      {
+       "id": "F2",
+       "ej": "PRESS PLANO A 1BR MANC + PRESS PLANO BARRA ( ADAPTADO)",
+       "dosis": "3 X 6"
+      }
+     ]
+    },
+    {
+     "jugador": "PELLAN",
+     "items": [
+      {
+       "id": "A1",
+       "ej": "I-Y-T PARADO",
+       "dosis": "4 X 3\"+3\"X3"
+      },
+      {
+       "id": "F1",
+       "ej": "ROT INT/EXT CODO PEGADO",
+       "dosis": "4 X 3\"+3\" X3"
+      },
+      {
+       "id": "F2",
+       "ej": "ADUCTORES PAL LARGA",
+       "dosis": "4 X 30\""
+      },
+      {
+       "id": "F3",
+       "ej": "ECCENTRICOS + COLGADO",
+       "dosis": "4 X 6 + 20\""
+      }
+     ]
+    },
+    {
+     "jugador": "JCM",
+     "items": [
+      {
+       "id": "A1",
+       "ej": "PUENTE ISQUIO ELEVADO 1P + BUDAS",
+       "dosis": "3X8+8 + 10"
+      },
+      {
+       "id": "F1",
+       "ej": "RDL SPLIT MANCUERNAS + NEURODINAMIA",
+       "dosis": "3X6+6 + 6+6"
+      },
+      {
+       "id": "F2",
+       "ej": "BUENOS DIAS C BARRA + SLR DINAMICO",
+       "dosis": "3X8 + 10+10"
+      },
+      {
+       "id": "F3",
+       "ej": "NORDICOS C SB",
+       "dosis": "3X5"
+      }
+     ]
+    }
+   ],
+   "base": [
+    {
+     "jugador": "GREGO",
+     "items": [
+      {
+       "id": "A1",
+       "ej": "ISOS EN CCA",
+       "dosis": "3 X 45\""
+      },
+      {
+       "id": "F1",
+       "ej": "CONTROLES UNIPODALES",
+       "dosis": "3 X 4"
+      }
+     ]
+    },
+    {
+     "jugador": "MARTI",
+     "items": [
+      {
+       "id": "A1",
+       "ej": "ISOS EN CCA",
+       "dosis": "4 X 40\""
+      },
+      {
+       "id": "F1",
+       "ej": "ISOPUSH DE RODILLA",
+       "dosis": "3 X 3\"+3\"X 3"
+      }
+     ]
+    },
+    {
+     "jugador": "ALVA",
+     "items": [
+      {
+       "id": "A1",
+       "ej": "ROTACIONES CON KB",
+       "dosis": "3 X 5+5"
+      },
+      {
+       "id": "F2",
+       "ej": "PRESS PLANO A 1BR MANC + PRESS PLANO BARRA ( ADAPTADO)",
+       "dosis": "3 X 6"
+      }
+     ]
+    },
+    {
+     "jugador": "PELLAN",
+     "items": [
+      {
+       "id": "A1",
+       "ej": "I-Y-T PARADO",
+       "dosis": "4 X 3\"+3\"X3"
+      },
+      {
+       "id": "F1",
+       "ej": "ROT INT/EXT CODO PEGADO",
+       "dosis": "4 X 3\"+3\" X3"
+      },
+      {
+       "id": "F2",
+       "ej": "ADUCTORES PAL LARGA",
+       "dosis": "4 X 30\""
+      },
+      {
+       "id": "F3",
+       "ej": "ECCENTRICOS + COLGADO",
+       "dosis": "4 X 6 + 20\""
+      }
+     ]
+    },
+    {
+     "jugador": "JCM",
+     "items": [
+      {
+       "id": "A1",
+       "ej": "PUENTE ISQUIO ELEVADO 1P + BUDAS",
+       "dosis": "3X8+8 + 10"
+      },
+      {
+       "id": "F1",
+       "ej": "RDL SPLIT MANCUERNAS + NEURODINAMIA",
+       "dosis": "3X6+6 + 6+6"
+      },
+      {
+       "id": "F2",
+       "ej": "BUENOS DIAS C BARRA + SLR DINAMICO",
+       "dosis": "3X8 + 10+10"
+      },
+      {
+       "id": "F3",
+       "ej": "NORDICOS C SB",
+       "dosis": "3X5"
+      }
+     ]
+    }
+   ],
+   "autor": "jokin",
+   "fecha": "2026-12-14T20:53:54.136Z"
   }
  },
  "bajas": {
