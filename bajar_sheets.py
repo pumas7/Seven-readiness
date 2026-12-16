@@ -123,11 +123,11 @@ def dias_de_campo(cal):
 
 
 def encabezados(grid):
-    """Filas de encabezado de bloques DIARIOS (tienen DIA y PUESTOS)."""
+    """Filas de encabezado de bloques DIARIOS (tienen DIA y PUESTO/PUESTOS)."""
     out = []
     for r, fila in enumerate(grid):
         vals = [norm(x).upper() for x in fila]
-        if "PUESTOS" in vals and "DIA" in vals and "DISTANCIA" in vals:
+        if ("PUESTOS" in vals or "PUESTO" in vals) and "DIA" in vals and "DISTANCIA" in vals:
             cols = {}
             for k, alias in COLUMNAS.items():
                 for i, v in enumerate(vals):
@@ -193,7 +193,7 @@ def parsear(pestanas):
         cal = calendario(grid)
         heads = encabezados(grid)
         if not heads:
-            avisos.append(f"{nombre.strip()}: no tiene bloque de objetivo por día (DIA/PUESTOS), se omite.")
+            avisos.append(f"{nombre.strip()}: no tiene bloque de objetivo por día (DIA/PUESTO), se omite.")
             continue
         campo, partido, activos = dias_de_campo(cal) if cal else ([], [], [])
         for r0, cols in heads:
