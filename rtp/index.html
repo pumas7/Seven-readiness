@@ -94,6 +94,15 @@ main{padding:22px 0 60px}
 .dstats div{display:flex;flex-direction:column;font-size:12px;color:var(--grey)}
 .dstats b{font-size:20px;color:var(--navy);line-height:1.2}
 .subsec{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.fa-btn{margin-top:6px;background:none;border:1px dashed var(--steel);color:var(--steel);border-radius:6px;font-size:11.5px;font-weight:600;padding:3px 7px;cursor:pointer}
+tr.fa-grupo td:not([rowspan]){color:var(--grey);text-decoration:line-through;text-decoration-color:#c9d3dd}
+tr.fa-row td{background:#FFF8E1}
+.fa-box b{color:var(--navy)}
+.fa-box .pl-add{background:none;border:0;color:var(--steel);font-weight:600;font-size:12px;cursor:pointer;padding:2px 0}
+.fa-h,.fa-r{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) 110px 30px;gap:6px;align-items:center}
+.fa-h{font-size:11px;font-weight:700;color:var(--grey);text-transform:uppercase;margin:8px 0 4px}
+.fa-r{margin-bottom:5px}.fa-r input{padding:6px 8px;font-size:13px}
+.fa-box.ver table{margin-top:6px;width:100%}.fa-box.ver td{padding:4px 8px 4px 0;border:0;background:transparent}
 .subsec>.hint{font-size:12px;color:var(--grey);margin-bottom:12px}
 .subsec>h4.subt{font-size:14px;color:var(--navy);margin:0 0 2px}
 .trab{display:flex;flex-direction:column;gap:4px;min-width:190px}
@@ -1452,13 +1461,56 @@ function renderFisico(n){
   const f=fisicoSemana(n);
   if(!f){box.innerHTML=`<p class="muted" style="font-size:12.5px">La hoja no tiene tabla FISICO para la semana ${n}.</p>`;return}
   const w=PLAN?.semanas?.[n],ds=Object.keys(f.dias).sort((a,b)=>a-b);
+  const c=caso(SEL),nom=c?esc((c.jugador||'').split(' ')[0]):'él';
   box.innerHTML=`<table><thead><tr><th>Día</th><th>Trabajo</th><th>Explicación</th><th>Repeticiones</th></tr></thead><tbody>${ds.map(d=>{
     const wd=w?.dias?.[d],fe=wd?addD(lunesDe(n),OFFSET_DIA[sinTilde(wd)]??0):null;
-    return f.dias[d].map((it,i)=>`<tr>${i===0?`<td rowspan="${f.dias[d].length}" style="vertical-align:top"><b>Día ${esc(d)}</b>${wd?`<br><span class="muted">${esc(wd)} ${fCorta(fe)}</span>`:''}</td>`:''}
+    const ad=c?faDe(c,n,d):null,ed=FA_ED&&FA_ED.caso===SEL&&FA_ED.sem===n&&FA_ED.dia===d,extra=(ad||ed)?1:0;
+    return f.dias[d].map((it,i)=>`<tr class="${ad?'fa-grupo':''}">${i===0?`<td rowspan="${f.dias[d].length+extra}" style="vertical-align:top"><b>Día ${esc(d)}</b>${wd?`<br><span class="muted">${esc(wd)} ${fCorta(fe)}</span>`:''}${c&&!ed?`<br><button class="fa-btn" data-faed="${n}|${d}">${ad?'✎ Editar lo de '+nom:'+ Lo que hizo '+nom}</button>`:''}</td>`:''}
       <td><b>${esc(it.ej)}</b></td><td>${esc(it.exp)||'<span class="muted">—</span>'}</td>
-      <td>${(it.dosis||[]).length?it.dosis.map(x=>`${x.lab?`<span class="muted">${esc(x.lab)}:</span> `:''}${esc(x.v)}`).join('<br>'):'<span class="muted">—</span>'}</td></tr>`).join('')}).join('')}</tbody></table>
+      <td>${(it.dosis||[]).length?it.dosis.map(x=>`${x.lab?`<span class="muted">${esc(x.lab)}:</span> `:''}${esc(x.v)}`).join('<br>'):'<span class="muted">—</span>'}</td></tr>`).join('')
+      +(ed?`<tr class="fa-row"><td colspan="3">${faEditor(nom)}</td></tr>`:ad?`<tr class="fa-row"><td colspan="3">${faVer(ad,nom)}</td></tr>`:'')}).join('')}</tbody></table>
     <p class="muted" style="font-size:11.5px;margin-top:6px">Pestaña ${esc(f.pestana)}.</p>`;
 }
+/* Físico adaptado: lo que hizo el jugador un día en vez de lo del grupo (como la planilla de sesión) */
+let FA_ED=null;
+const faId=(n,d)=>`fa-${n}-${d}`;
+const faDe=(c,n,d)=>(c.fisAdapt||[]).find(x=>x.id===faId(n,d));
+const faFila=()=>({ej:'',exp:'',rep:''});
+function faEditor(nom){const e=FA_ED;
+  return `<div class="fa-box"><b>Lo que hizo ${nom} · Día ${esc(e.dia)}</b>
+    <div class="fa-h"><span>Trabajo</span><span>Explicación</span><span>Repeticiones</span><span></span></div>
+    ${e.filas.map((r,i)=>`<div class="fa-r"><input data-fa="${i}.ej" value="${esc(r.ej)}" placeholder="Trabajo" aria-label="Trabajo"><input data-fa="${i}.exp" value="${esc(r.exp)}" placeholder="Explicación" aria-label="Explicación"><input data-fa="${i}.rep" value="${esc(r.rep)}" placeholder="Reps" aria-label="Repeticiones"><button class="x" data-fadel="${i}" aria-label="Quitar fila">✕</button></div>`).join('')}
+    <button class="pl-add" data-faadd="1">+ fila</button>
+    <label class="f" style="margin-top:8px">Observaciones<input data-fa="obs" value="${esc(e.obs)}" placeholder="Por qué se adaptó, cómo respondió"></label>
+    <div class="actions" style="margin-top:8px"><button class="btn ok" data-faok="1">Guardar</button><button class="btn ghost" data-facopia="1">Copiar lo del grupo</button><button class="btn ghost" data-facancel="1">Cancelar</button>${e.existe?'<button class="btn danger" data-faborrar="1">Borrar</button>':''}</div></div>`}
+function faVer(a,nom){return `<div class="fa-box ver"><b>Lo que hizo ${nom}</b>${a.quien?` <span class="muted" style="font-size:12px">· cargó ${esc(a.quien)}</span>`:''}
+  <table>${a.filas.map(r=>`<tr><td><b>${esc(r.ej)}</b></td><td>${esc(r.exp)||'<span class="muted">—</span>'}</td><td>${esc(r.rep)||'<span class="muted">—</span>'}</td></tr>`).join('')}</table>${a.obs?`<p style="margin-top:4px;font-size:12.5px"><b>Obs.:</b> ${esc(a.obs)}</p>`:''}</div>`}
+const faGrupo=(n,d)=>((fisicoSemana(n)?.dias||{})[d]||[]).map(it=>({ej:it.ej||'',exp:it.exp||'',rep:(it.dosis||[]).map(x=>(x.lab?x.lab+': ':'')+x.v).join(' / ')}));
+document.addEventListener('input',e=>{const t=e.target;if(!FA_ED||t.dataset.fa===undefined)return;
+  if(t.dataset.fa==='obs'){FA_ED.obs=t.value;return}const [i,k]=t.dataset.fa.split('.');FA_ED.filas[+i][k]=t.value});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-faed],[data-faadd],[data-fadel],[data-faok],[data-facopia],[data-facancel],[data-faborrar]');if(!b)return;
+  const c=caso(SEL);if(!c)return;
+  if(b.dataset.faed){const [n,d]=b.dataset.faed.split('|');const a=faDe(c,+n,d);
+    FA_ED={caso:SEL,sem:+n,dia:d,filas:a?JSON.parse(JSON.stringify(a.filas)):[faFila(),faFila()],obs:a?.obs||'',existe:!!a};renderFisico(+n);return}
+  const n=FA_ED?.sem;if(!FA_ED)return;
+  if(b.dataset.faadd){FA_ED.filas.push(faFila());renderFisico(n);return}
+  if(b.dataset.fadel!==undefined){FA_ED.filas.splice(+b.dataset.fadel,1);if(!FA_ED.filas.length)FA_ED.filas.push(faFila());renderFisico(n);return}
+  if(b.dataset.facopia){FA_ED.filas=faGrupo(n,FA_ED.dia);if(!FA_ED.filas.length)FA_ED.filas=[faFila()];renderFisico(n);return}
+  if(b.dataset.facancel){FA_ED=null;renderFisico(n);return}
+  const id=faId(n,FA_ED.dia);
+  if(b.dataset.faborrar){c.fisAdapt=(c.fisAdapt||[]).filter(x=>x.id!==id);c.evolucion=(c.evolucion||[]).filter(x=>x.fa!==id);FA_ED=null;dirty();renderFisico(n);renderEv(c);msg('Borrado.');if(!DEMO)guardar(false);return}
+  if(b.dataset.faok){
+    const filas=FA_ED.filas.map(r=>({ej:r.ej.trim(),exp:r.exp.trim(),rep:r.rep.trim()})).filter(r=>r.ej||r.exp||r.rep);
+    if(!filas.length){msg('Cargá al menos un trabajo.','error');return}
+    const w=PLAN?.semanas?.[n],wd=w?.dias?.[FA_ED.dia],fe=wd?isoD(addD(lunesDe(n),OFFSET_DIA[sinTilde(wd)]??0)):isoD(hoy());
+    const a={id,sem:n,dia:FA_ED.dia,fecha:fe,filas,obs:FA_ED.obs.trim(),quien:autorGuardado()};
+    c.fisAdapt=(c.fisAdapt||[]).filter(x=>x.id!==id);c.fisAdapt.push(a);
+    c.evolucion=(c.evolucion||[]).filter(x=>x.fa!==id);
+    c.evolucion.push({id:'e'+id,fa:id,fecha:fe,autor:a.quien,dolor:'',hizo:`[Campo adaptado · Sem ${n} Día ${a.dia}] ${filas.map(r=>r.ej+(r.rep?' '+r.rep:'')).join(' · ')}`,fisico:'',resp:a.obs,plan:'',creado:new Date().toISOString()});
+    FA_ED=null;dirty();renderFisico(n);renderEv(c);msg('Guardado lo que hizo en ese día. Quedó en la Evolución.');if(!DEMO)guardar(false);
+  }
+});
 let OI_SEM=null;
 function oiSemanas(c){const L=parseD(c.fecha)||hoy();const semL=semanaDe(L);
   return Object.keys(PLAN?.semanas||{}).map(Number).filter(n=>n>=semL).sort((a,b)=>a-b)}
