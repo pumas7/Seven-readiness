@@ -90,6 +90,44 @@ main{padding:22px 0 60px}
 
 .sec{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px}
 .sec>h3{font-size:15px;color:var(--navy);margin-bottom:2px}
+.dstats{display:flex;flex-wrap:wrap;gap:10px 26px;margin:8px 0 12px;padding:10px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.dstats div{display:flex;flex-direction:column;font-size:12px;color:var(--grey)}
+.dstats b{font-size:20px;color:var(--navy);line-height:1.2}
+.subsec{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.subsec>.hint{font-size:12px;color:var(--grey);margin-bottom:12px}
+.subsec>h4.subt{font-size:14px;color:var(--navy);margin:0 0 2px}
+.trab{display:flex;flex-direction:column;gap:4px;min-width:190px}
+.trab select,.trab input{font-size:12px;padding:5px 6px}
+.planilla{border:2px solid var(--navy);border-radius:10px;overflow:hidden;background:#fff}
+.planilla .pl-top{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px 14px;padding:12px;border-bottom:2px solid var(--navy);background:#F5F8FB}
+.planilla .pl-blq{display:grid;grid-template-columns:170px minmax(0,1fr);border-bottom:1px solid var(--line)}
+.planilla .pl-lab{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;font-weight:700;font-size:12.5px;color:var(--navy);background:#EEF3F8;border-right:2px solid var(--navy);padding:8px;text-transform:uppercase;letter-spacing:.02em;cursor:pointer;user-select:none}
+.planilla .pl-lab::before{content:'▾';font-size:11px;color:var(--grey)}
+.planilla .pl-blq.cerr .pl-lab::before{content:'▸'}
+.planilla .pl-lab small{font-weight:500;text-transform:none;color:var(--grey);letter-spacing:0}
+.planilla .pl-lab .x{width:24px;height:24px;font-size:12px}
+.planilla .pl-blq.cerr .pl-rows>*:not(.pl-resumen){display:none}
+.planilla .pl-resumen{display:none;color:var(--grey);font-size:12.5px;padding:6px 0}
+.planilla .pl-blq.cerr .pl-resumen{display:block}
+.planilla .pl-rows{padding:6px 8px}
+.planilla .pl-h,.planilla .pl-r{display:grid;grid-template-columns:minmax(0,1fr) 130px 120px 30px;gap:6px;align-items:center}
+.planilla .pl-h{font-size:11px;font-weight:700;color:var(--grey);text-transform:uppercase;padding:2px 0 4px}
+.planilla .pl-r{margin-bottom:5px}
+.planilla .pl-r input{padding:6px 8px;font-size:13.5px}
+.planilla .pl-add{background:none;border:0;color:var(--steel);font-weight:600;font-size:12px;cursor:pointer;padding:2px 0}
+.planilla .pl-addb{padding:8px 12px;border-bottom:1px solid var(--line);background:#FAFCFE}
+.planilla .pl-obs{padding:10px 12px;border-top:2px solid var(--navy)}
+.planilla.ver .pl-r{grid-template-columns:minmax(0,1fr) 130px 120px;border-bottom:1px dotted var(--line);padding:4px 0;margin:0;font-size:13.5px}
+.planilla.ver .pl-r:last-child{border-bottom:0}
+.planilla.ver .pl-r span:not(:first-child){color:var(--navy);font-weight:600}
+.indses{border:1px solid var(--line);border-radius:10px;margin-bottom:8px;background:#fff}
+.indses>summary{cursor:pointer;padding:10px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13.5px;list-style:none}
+.indses>summary::-webkit-details-marker{display:none}
+.indses>summary::before{content:'▸';color:var(--grey)}
+.indses[open]>summary::before{content:'▾'}
+.indses>div{padding:0 14px 14px}
+.indses .nro{font-weight:800;color:var(--navy)}
+@media(max-width:700px){.planilla .pl-blq{grid-template-columns:1fr}.planilla .pl-lab{border-right:0;border-bottom:1px solid var(--line);flex-direction:row}.planilla .pl-h,.planilla .pl-r{grid-template-columns:minmax(0,1fr) 90px 80px 30px}}
 .sec.plegable>h3.sech{cursor:pointer;user-select:none;display:flex;align-items:center;gap:8px}
 .sec.plegable>h3.sech::before{content:'▾';font-size:13px;color:var(--muted,#7a8a9a);width:12px}
 .sec.plegada>h3.sech::before{content:'▸'}
@@ -899,7 +937,7 @@ function refreshRemoto(c){
 let PLEG_CASO=null;const PLEG_ABIERTAS=new Set();
 function plegar(){
   if(PLEG_CASO!==SEL){PLEG_CASO=SEL;PLEG_ABIERTAS.clear()}
-  document.querySelectorAll('#viewCase>.sec').forEach(sec=>{
+  document.querySelectorAll('#viewCase>.sec:not([data-fija])').forEach(sec=>{
     const h=sec.querySelector(':scope>h3');if(!h)return;
     h.classList.add('sech');sec.classList.add('plegable');
     sec.classList.toggle('plegada',!PLEG_ABIERTAS.has(h.textContent.trim()));
@@ -909,6 +947,112 @@ document.addEventListener('click',e=>{
   const h=e.target.closest('#viewCase>.sec.plegable>h3.sech');if(!h)return;
   const sec=h.parentElement,k=h.textContent.trim();
   sec.classList.toggle('plegada');sec.classList.contains('plegada')?PLEG_ABIERTAS.delete(k):PLEG_ABIERTAS.add(k);
+});
+/* ===== PROTOTIPO: ficha en 3 partes ===== */
+/* Orden: Datos del tratamiento (fijo) · Sesiones individuales · Trabajo de campo (objetivos + carga + lo que se hizo) · resto */
+function ordenarFicha(){
+  const vc=$('#viewCase'),datos=$('#secDatos'),ind=$('#secInd'),obj=$('#secObj'),carga=$('#secCarga');if(!datos||!obj||!carga)return;
+  const campo=document.createElement('div');campo.className='sec';campo.id='secCampo';
+  campo.innerHTML='<h3>Trabajo de campo</h3><p class="hint">Objetivo de la semana para él, lo que registró Catapult y el trabajo que se hizo en cada sesión.</p>';
+  [obj,carga].forEach(x=>{const h=x.querySelector(':scope>h3');const h4=document.createElement('h4');h4.className='subt';h4.textContent=h.textContent;h.replaceWith(h4);x.className='subsec';x.removeAttribute('data-fija');campo.appendChild(x)});
+  const man=document.createElement('div');man.className='subsec';man.innerHTML=`<h4 class="subt">Trabajo de campo sin GPS</h4><p class="hint">Lo que hizo en campo sin Catapult (por ejemplo, una pasada con nosotros sin chaleco).</p>
+    <div class="actions" style="align-items:flex-end;margin-top:0"><label class="f">Fecha<input type="date" id="cmFecha" value="${isoD(hoy())}"></label><label class="f" style="flex:1;min-width:240px">Trabajo realizado<input id="cmTxt" placeholder="Ej. 6 × 60 m al 85% + 4 cambios de dirección 45°"></label><button class="btn ghost" id="btnCampoMan">Agregar</button></div><div id="cmList"></div>`;
+  campo.insertBefore(man,carga);
+  const panel=vc.querySelector('.panel');panel.after(datos);datos.after(ind);ind.after(campo);
+}
+function renderDStats(c,k){
+  const b=$('#dStats');if(!b)return;const d=diffD(k.L,hoy());
+  const ind=indOrden(c),cx=c.fecha_cx?diffD(parseD(c.fecha_cx),hoy()):null;
+  b.innerHTML=`<div><b>Día ${d}</b>semana ${Math.floor(d/7)+1} desde la lesión (${fCorta(k.L)})</div>
+    ${cx!==null?`<div><b>Día ${cx}</b>post-cirugía (${fCorta(parseD(c.fecha_cx))})</div>`:''}
+    <div><b>${ind.length}</b>sesi${ind.length===1?'ón individual':'ones individuales'}${ind[0]?` · última ${fCorta(parseD(ind[0].fecha))}`:''}</div>
+    <div><b>${k.ses.length}</b>sesiones de campo (Catapult) desde la lesión</div>`;
+}
+function trabajoCel(c,s){const k=isoD(s.fecha)+'|'+s.nombre,v=(c.part||{})[k]||{};
+  return `<div class="trab"><select data-part="${esc(k)}" aria-label="Participación"><option value="">Participó…</option>${[['c','Completa'],['p','Parcial'],['n','No participó']].map(([a,t])=>`<option value="${a}" ${v.e===a?'selected':''}>${t}</option>`).join('')}</select>
+    <input data-partnota="${esc(k)}" value="${esc(v.nota||'')}" placeholder="Qué se hizo (bloques, ejercicios)"></div>`}
+function renderCampoMan(c){const b=$('#cmList');if(!b)return;const l=(c.campoMan||[]).slice().sort((a,b)=>b.fecha.localeCompare(a.fecha));
+  b.innerHTML=l.length?`<div class="scroll" style="margin-top:8px"><table><thead><tr><th>Fecha</th><th>Trabajo realizado</th><th>Cargó</th><th></th></tr></thead><tbody>${l.map(x=>`<tr><td>${fCorta(parseD(x.fecha))}</td><td>${esc(x.txt)}</td><td class="muted">${esc(x.quien||'')}</td><td><button class="btn ghost" style="padding:4px 8px" data-cmdel="${x.id}" aria-label="Quitar">✕</button></td></tr>`).join('')}</tbody></table></div>`:''}
+
+const filaVacia=()=>({ej:'',sr:'',carga:''});
+const nombreBloque=i=>i===0?'Terapia manual':'Bloque '+i;
+let IND_ED=null,IND_OPEN=null;
+const indOrden=c=>(c.individuales||[]).slice().sort((a,b)=>(b.fecha+b.creado).localeCompare(a.fecha+a.creado));
+const proxNum=c=>(c.individuales||[]).reduce((m,x)=>Math.max(m,+x.num||0),0)+1;
+const conFilas=b=>b.filas.filter(r=>r.ej||r.sr||r.carga);
+function nuevaSes(c,base){
+  let bl=base?JSON.parse(JSON.stringify(base.bloques)).map(b=>({...b,filas:conFilas(b)})):[0,1,2,3,4].map(()=>({filas:[]}));
+  bl.forEach(b=>{if(!b.filas.length)b.filas=[filaVacia(),filaVacia()]});
+  return {id:null,fecha:isoD(hoy()),num:proxNum(c),quien:autorGuardado(),objetivo:base?base.objetivo:'',bloques:bl,obs:''};
+}
+function renderIndEd(){
+  const box=$('#indEd');if(!box)return;if(!IND_ED){box.innerHTML='';return}const e=IND_ED;
+  box.innerHTML=`<div class="planilla" style="margin-bottom:14px">
+    <div class="pl-top">
+      <label class="f">Fecha<input type="date" data-ie="fecha" value="${esc(e.fecha)}"></label>
+      <label class="f">Sesión Nº<input type="number" min="1" data-ie="num" value="${esc(e.num)}"></label>
+      <label class="f">La dio<input data-ie="quien" value="${esc(e.quien)}" placeholder="Tu nombre"></label>
+      <label class="f" style="grid-column:1/-1">Objetivo de la sesión<input data-ie="objetivo" value="${esc(e.objetivo)}" placeholder="Ej. Ganar rango de flexión y control escapular"></label>
+    </div>
+    ${e.bloques.map((b,bi)=>{const n=conFilas(b).length;return `<div class="pl-blq ${b._cerr?'cerr':''}"><div class="pl-lab" data-ibtog="${bi}">${nombreBloque(bi)}<small>${n} ejercicio${n===1?'':'s'}</small>${bi>0?`<button class="x" data-ibdel="${bi}" aria-label="Quitar bloque">✕</button>`:''}</div><div class="pl-rows">
+      <div class="pl-resumen">${n?esc(conFilas(b).map(r=>r.ej).join(' · ')):'Vacío'}</div>
+      <div class="pl-h"><span>Ejercicio</span><span>Series-reps</span><span>Carga</span><span></span></div>
+      ${b.filas.map((r,i)=>`<div class="pl-r"><input data-ir="${bi}.${i}.ej" value="${esc(r.ej)}" placeholder="Ejercicio" aria-label="Ejercicio"><input data-ir="${bi}.${i}.sr" value="${esc(r.sr)}" placeholder="3 × 10" aria-label="Series y repeticiones"><input data-ir="${bi}.${i}.carga" value="${esc(r.carga)}" placeholder="kg, banda…" aria-label="Carga"><button class="x" data-irdel="${bi}.${i}" aria-label="Quitar fila">✕</button></div>`).join('')}
+      <button class="pl-add" data-iradd="${bi}">+ fila</button></div></div>`}).join('')}
+    <div class="pl-addb"><button class="pl-add" id="btnIndBloque">+ Agregar bloque ${e.bloques.length}</button></div>
+    <div class="pl-obs"><label class="f">Observaciones<textarea data-ie="obs" placeholder="Cómo respondió, molestias, qué ajustar la próxima">${esc(e.obs)}</textarea></label></div>
+  </div>
+  <div class="actions" style="margin:-4px 0 16px"><button class="btn ok" id="btnIndGuardar">${e.id?'Guardar cambios':'Guardar sesión'}</button><button class="btn ghost" id="btnIndCancelar">Cancelar</button></div>`;
+}
+function planillaVer(x){
+  return `<div class="planilla ver">${x.objetivo?`<div class="pl-top" style="display:block"><b>Objetivo:</b> ${esc(x.objetivo)}</div>`:''}
+    ${x.bloques.map((b,bi)=>[b,bi]).filter(([b])=>conFilas(b).length).map(([b,bi])=>`<div class="pl-blq"><div class="pl-lab" data-vtog="1">${nombreBloque(bi)}<small>${conFilas(b).length} ejercicio${conFilas(b).length===1?'':'s'}</small></div><div class="pl-rows"><div class="pl-resumen">${esc(conFilas(b).map(r=>r.ej).join(' · '))}</div>${conFilas(b).map(r=>`<div class="pl-r"><span>${esc(r.ej)}</span><span>${esc(r.sr)}</span><span>${esc(r.carga)}</span></div>`).join('')}</div></div>`).join('')}
+    ${x.obs?`<div class="pl-obs"><b>Observaciones:</b> ${esc(x.obs)}</div>`:''}</div>`;
+}
+function renderIndList(c){
+  renderIndEd();const box=$('#indList');if(!box)return;const l=indOrden(c);
+  box.innerHTML=l.length?`<h4 style="margin:6px 0 8px;font-size:13px;color:var(--grey)">${l.length} sesiones cargadas</h4>`+l.map(x=>`<details class="indses" data-ind="${x.id}" ${IND_OPEN===x.id?'open':''}><summary><span class="nro">Sesión ${esc(x.num)}</span><span>${fLarga(parseD(x.fecha))}</span><span class="muted">${esc(x.objetivo||'Sin objetivo')}</span><span class="muted" style="margin-left:auto">${esc(x.quien||'')}${x.editado?` · editada por ${esc(x.editado.quien)}`:''}</span></summary>
+    <div>${planillaVer(x)}<div class="actions"><button class="btn ghost" data-indedit="${x.id}">Editar</button><button class="btn ghost" data-inddup="${x.id}">Duplicar como nueva</button><button class="btn danger" data-inddel="${x.id}">Borrar</button></div></div></details>`).join('')
+    :'<p class="muted">Todavía no hay sesiones individuales. Tocá "+ Nueva sesión".</p>';
+}
+const resumenSes=x=>x.bloques.map((b,bi)=>[nombreBloque(bi),conFilas(b)]).filter(b=>b[1].length).map(([t,rs])=>`${t}: ${rs.map(r=>r.ej+(r.sr?' '+r.sr:'')+(r.carga?' ('+r.carga+')':'')).join(', ')}`).join(' · ');
+document.addEventListener('input',e=>{const t=e.target;if(!IND_ED)return;
+  if(t.dataset.ie){IND_ED[t.dataset.ie]=t.value;return}
+  if(t.dataset.ir){const [b,i,f]=t.dataset.ir.split('.');IND_ED.bloques[+b].filas[+i][f]=t.value}});
+document.addEventListener('change',e=>{const c=caso(SEL),t=e.target;if(!c)return;
+  if(t.dataset.part!==undefined){c.part=c.part||{};c.part[t.dataset.part]={...(c.part[t.dataset.part]||{}),e:t.value};dirty();return}
+  if(t.dataset.partnota!==undefined){c.part=c.part||{};c.part[t.dataset.partnota]={...(c.part[t.dataset.partnota]||{}),nota:t.value};dirty();return}});
+document.addEventListener('toggle',e=>{const d=e.target;if(d.classList?.contains('indses'))IND_OPEN=d.open?d.dataset.ind:(IND_OPEN===d.dataset.ind?null:IND_OPEN)},true);
+document.addEventListener('click',e=>{
+  const v=e.target.closest('[data-vtog]');if(v){v.parentElement.classList.toggle('cerr');return}
+  const b=e.target.closest('#btnIndNueva,#btnIndCopiar,#btnIndGuardar,#btnIndCancelar,#btnIndBloque,#btnCampoMan,[data-cmdel],[data-ibtog],[data-ibdel],[data-iradd],[data-irdel],[data-indedit],[data-inddup],[data-inddel]');if(!b)return;
+  const c=caso(SEL);if(!c)return;const l=indOrden(c);
+  if(b.dataset.ibdel){e.stopPropagation();IND_ED.bloques.splice(+b.dataset.ibdel,1);renderIndEd();return}
+  if(b.dataset.ibtog){const x=IND_ED.bloques[+b.dataset.ibtog];x._cerr=!x._cerr;renderIndEd();return}
+  if(b.id==='btnIndBloque'){IND_ED.bloques.push({filas:[filaVacia(),filaVacia()]});renderIndEd();return}
+  if(b.id==='btnCampoMan'){const txt=$('#cmTxt').value.trim();if(!txt){msg('Escribí el trabajo realizado.','error');return}
+    c.campoMan=c.campoMan||[];c.campoMan.push({id:'m'+Date.now(),fecha:$('#cmFecha').value||isoD(hoy()),txt,quien:autorGuardado()});$('#cmTxt').value='';dirty();renderCampoMan(c);if(!DEMO)guardar(false);return}
+  if(b.dataset.cmdel){c.campoMan=c.campoMan.filter(x=>x.id!==b.dataset.cmdel);dirty();renderCampoMan(c);return}
+  if(b.id==='btnIndNueva'){IND_ED=nuevaSes(c);renderIndEd();$('#indEd').scrollIntoView({behavior:'smooth',block:'start'});return}
+  if(b.id==='btnIndCopiar'){if(!l.length){msg('Todavía no hay una sesión para copiar.','error');return}IND_ED=nuevaSes(c,l[0]);renderIndEd();msg(`Copié la sesión ${l[0].num}: ajustá lo que cambia y guardá.`);return}
+  if(b.id==='btnIndCancelar'){IND_ED=null;renderIndEd();return}
+  if(b.dataset.iradd){IND_ED.bloques[+b.dataset.iradd].filas.push(filaVacia());renderIndEd();return}
+  if(b.dataset.irdel){const [bi,i]=b.dataset.irdel.split('.');const f=IND_ED.bloques[+bi].filas;f.splice(+i,1);if(!f.length)f.push(filaVacia());renderIndEd();return}
+  if(b.dataset.indedit){const x=c.individuales.find(y=>y.id===b.dataset.indedit);IND_ED=JSON.parse(JSON.stringify(x));IND_ED.bloques.forEach(bb=>{if(!bb.filas.length)bb.filas=[filaVacia()]});renderIndEd();$('#indEd').scrollIntoView({behavior:'smooth',block:'start'});return}
+  if(b.dataset.inddup){const x=c.individuales.find(y=>y.id===b.dataset.inddup);IND_ED=nuevaSes(c,x);renderIndEd();$('#indEd').scrollIntoView({behavior:'smooth',block:'start'});return}
+  if(b.dataset.inddel){c.individuales=c.individuales.filter(y=>y.id!==b.dataset.inddel);c.evolucion=(c.evolucion||[]).filter(y=>y.ind!==b.dataset.inddel);dirty();refresh();msg('Sesión borrada.');if(!DEMO)guardar(false);return}
+  if(b.id==='btnIndGuardar'){
+    const e2=IND_ED,bloques=e2.bloques.map(bb=>({filas:bb.filas.map(r=>({ej:r.ej.trim(),sr:r.sr.trim(),carga:r.carga.trim()})).filter(r=>r.ej||r.sr||r.carga)}));
+    while(bloques.length>1&&!bloques[bloques.length-1].filas.length)bloques.pop();
+    if(!bloques.some(bb=>bb.filas.length)&&!e2.objetivo.trim()){msg('Cargá al menos un ejercicio o el objetivo.','error');return}
+    try{localStorage.setItem('rtp_autor',e2.quien||'')}catch(err){}
+    const x={id:e2.id||'s'+Date.now(),fecha:e2.fecha||isoD(hoy()),num:e2.num,quien:e2.quien.trim(),objetivo:e2.objetivo.trim(),bloques,obs:e2.obs.trim(),creado:e2.creado||new Date().toISOString()};
+    c.individuales=c.individuales||[];
+    if(e2.id){x.editado={quien:x.quien,fecha:isoD(hoy())};x.quien=c.individuales.find(y=>y.id===e2.id)?.quien||x.quien;c.individuales=c.individuales.map(y=>y.id===e2.id?x:y)}else c.individuales.push(x);
+    c.evolucion=(c.evolucion||[]).filter(y=>y.ind!==x.id);
+    c.evolucion.push({id:'e'+x.id,ind:x.id,fecha:x.fecha,autor:x.quien,dolor:'',hizo:`[Sesión individual ${x.num}]${x.objetivo?' '+x.objetivo+'.':''} ${resumenSes(x)}`,fisico:'',resp:x.obs,plan:'',creado:x.creado});
+    IND_OPEN=x.id;IND_ED=null;dirty();refresh();msg(`Sesión ${x.num} guardada. Quedó en la Evolución.`);if(!DEMO)guardar(false);
+  }
 });
 function autorGuardado(){try{return localStorage.getItem('rtp_autor')||''}catch(e){return ''}}
 const evOrden=c=>(c.evolucion||[]).slice().sort((a,b)=>(b.fecha+b.creado).localeCompare(a.fecha+a.creado));
@@ -997,8 +1141,8 @@ function renderCase(){
     <div class="flags" id="flags"></div>
   </div>
 
-  <div class="sec">
-    <h3>Datos del tratamiento</h3><p class="hint">La lesión define los criterios que aplican y la batería de evaluación. El puesto define contra qué objetivo de la hoja se compara cada sesión.</p>
+  <div class="sec" data-fija="1" id="secDatos">
+    <h3>Datos del tratamiento</h3><div class="dstats" id="dStats"></div><p class="hint">La lesión define los criterios que aplican y la batería de evaluación. El puesto define contra qué objetivo de la hoja se compara cada sesión.</p>
     <div class="grid">
       <label class="f">Dónde se rehabilita<select data-f="modalidad" data-rerender="1"><option value="grupo" selected>Con el equipo</option><option value="remoto">En su provincia (a distancia)</option></select></label>
       <label class="f">Lesión<select data-f="tipo" data-rerender="1">${Object.entries(LESIONES).map(([k,l])=>`<option value="${k}" ${c.tipo===k?'selected':''}>${l.t}</option>`).join('')}</select></label>
@@ -1032,7 +1176,7 @@ function renderCase(){
     <div id="evList" style="margin-top:14px"></div>
   </div>
 
-  <div class="sec">
+  <div class="sec" id="secObj">
     <h3>Objetivos de la semana</h3><p class="hint">Objetivo del grupo para su puesto, día por día (hoja del PF), y el % que le ponés a él. "% para él" vale para todo el día; el casillero chico de cada métrica la pisa solo a ella (ej.: 100% de distancia y 0% de aceleraciones). Vacío = el % del día; si no ponés nada, va al 100% (igual que el grupo). La carga de abajo se compara contra esto.</p>
     <div class="actions" style="margin:0 0 10px;align-items:flex-end"><label class="f">Semana<select id="oiSem"></select></label><span class="muted" id="oiNota" style="font-size:12px"></span></div>
     <div class="scroll"><table><thead><tr><th>Día</th><th>% para él</th>${VARS.map(v=>`<th>${v.t}</th>`).join('')}</tr></thead><tbody id="oiBody"></tbody></table></div>
@@ -1041,10 +1185,17 @@ function renderCase(){
     <div class="scroll" id="fisBox"></div>
   </div>
 
+  <div class="sec" id="secInd">
+    <h3>Sesiones individuales</h3><p class="hint">Cada sesión con nosotros, como la planilla: terapia manual y los bloques de trabajo. Se guarda en la ficha del jugador apenas tocás Guardar sesión (la ve el otro kine) y pasa sola a la Evolución. Tocá el nombre de un bloque para ocultarlo.</p>
+    <div class="actions" style="margin:0 0 12px"><button class="btn" id="btnIndNueva">+ Nueva sesión</button><button class="btn ghost" id="btnIndCopiar">Nueva copiando la última</button></div>
+    <div id="indEd"></div>
+    <div id="indList"></div>
+  </div>
+
   <div class="sec" id="secCarga">
     <h3>Carga de campo</h3><p class="hint">Sesiones del jugador en Catapult desde la lesión, por semana. El número de color es el % de <b>su</b> objetivo de ese día (el que le pusiste arriba); abajo, en gris, el % del objetivo del grupo cuando son distintos.
       <span class="pill p-g">90–110%</span> en objetivo · <span class="pill p-a">80–90% / 110–120%</span> cerca · <span class="pill p-r">&lt; 80% / &gt; 120%</span> lejos del objetivo · <span class="pill p-n">—</span> ese día el plan no tiene objetivo para esa variable</p>
-    <div class="scroll"><table><thead><tr><th>Fecha</th><th>Sesión</th><th>Día del plan</th>${VARS.map(v=>`<th>${v.t}</th>`).join('')}<th>%Vmax</th></tr></thead><tbody id="sesBody"></tbody></table></div>
+    <div class="scroll"><table><thead><tr><th>Fecha</th><th>Sesión</th><th>Día del plan</th><th>Trabajo realizado</th>${VARS.map(v=>`<th>${v.t}</th>`).join('')}<th>%Vmax</th></tr></thead><tbody id="sesBody"></tbody></table></div>
     <h3 style="margin-top:16px;font-size:14px">Resumen por semana</h3>
     <p class="hint">Contra el objetivo semanal que le pusiste arriba. La barra es lo hecho sobre el objetivo de toda la semana; la rayita marca hasta dónde tendría que ir a hoy. El color es el % contra lo planificado hasta hoy (semana cerrada: contra la semana entera). Las semanas previas a la lesión quedan de referencia, contra el objetivo del grupo.</p>
     <div id="cursoBox"></div>
@@ -1099,6 +1250,7 @@ function renderCase(){
       <button class="btn danger" id="btnDel">Eliminar tratamiento</button>
     </div>
   </div>`;
+  ordenarFicha();
   renderOi(c);
   refresh();
 }
@@ -1141,10 +1293,11 @@ function refresh(){
   $('#sesBody').innerHTML=k.ses.length?k.ses.map(s=>{
     let h='';if(s.n!==semAnt){semAnt=s.n;const cant=k.ses.filter(x=>x.n===s.n).length;
       const ini=k.ses.filter(x=>x.n===s.n).reduce((a,x)=>x.fecha<a?x.fecha:a,lunesDe(s.n));
-      h=`<tr class="wk"><td colspan="9">Semana ${s.n} · ${fCorta(ini)} al ${fCorta(addD(lunesDe(s.n),6))} · ${cant} sesi${cant===1?'ón':'ones'}${s.n===k.semL?' · semana de la lesión':''}</td></tr>`}
+      h=`<tr class="wk"><td colspan="10">Semana ${s.n} · ${fCorta(ini)} al ${fCorta(addD(lunesDe(s.n),6))} · ${cant} sesi${cant===1?'ón':'ones'}${s.n===k.semL?' · semana de la lesión':''}</td></tr>`}
     return h+`<tr><td>${fCorta(s.fecha)}</td><td>${esc(s.nombre)}</td><td>${s.dia?'Día '+s.dia+(s.ind?` · <b>${fmt(s.pctDia)}%</b>${s.pctVar?' <span class="muted" title="Tiene % distinto en alguna métrica">*</span>':''}`:''):'<span class="muted">fuera del plan</span>'}</td>
+    <td>${trabajoCel(c,s)}</td>
     ${VARS.map(v=>`<td class="num">${fmt(s.m[v.k])} ${s.z[v.k]?'<span class="pill p-r" title="El objetivo de ese día para él era 0">obj. 0</span>':`<span class="pill ${pctCls(s.pi[v.k])}">${pp(s.pi[v.k])}</span>`}${s.ind&&s.p[v.k]!==null?`<span class="g">grupo ${pp(s.p[v.k])}</span>`:''}</td>`).join('')}<td class="num">${fmt(s.m.pct,1)}%</td></tr>`}).join('')
-    :'<tr><td colspan="9" class="muted">Todavía no hay sesiones del jugador en Catapult desde la lesión.</td></tr>';
+    :'<tr><td colspan="10" class="muted">Todavía no hay sesiones del jugador en Catapult desde la lesión.</td></tr>';
   // semanas
   $('#semBody').innerHTML=k.semanas.map(w=>{
     const tag=w.sin?'<span class="pill p-n">no entrenó</span>':w.pre?'<span class="pill p-n">pre-lesión</span>':w.lesion?'<span class="pill p-n">semana de lesión</span>':w.curso?`<span class="pill p-b">en curso · ${w.ob?w.ob._dias+'/'+w.ob._total+' días del plan':''}</span>`:'';
@@ -1170,6 +1323,7 @@ function refresh(){
   renderEv(c);
   $('#decStamp').textContent=c.dec_act?`Última actualización: ${fLarga(parseD(c.dec_act.fecha))}${c.dec_act.autor?' · '+c.dec_act.autor:''}`:'';
   $('#report').innerHTML=informeHTML(c,k,false);
+  renderDStats(c,k);renderIndList(c);renderCampoMan(c);
   plegar();
 }
 
@@ -1510,6 +1664,28 @@ async function leerRTPapi(token){
 let BASE=null;
 const snap=o=>JSON.parse(JSON.stringify(o));
 const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+/* Listas con id (sesiones, evolución, tareas, adjuntos…) y diccionarios (part): se juntan ítem por ítem,
+   así dos personas pueden cargar sesiones del mismo jugador a la vez sin pisarse. Devuelve null si no aplica. */
+function fusionLista(b,m,t){
+  const conId=a=>Array.isArray(a)&&a.every(x=>x&&typeof x==='object'&&x.id!=null);
+  if(conId(m)&&conId(t)&&(b==null||conId(b))){
+    const B=new Map((b||[]).map(x=>[x.id,x])),M=new Map(m.map(x=>[x.id,x])),T=new Map(t.map(x=>[x.id,x]));
+    const ids=[...M.keys()];for(const id of T.keys())if(!M.has(id))ids.push(id);
+    const out=[];
+    for(const id of ids){const xb=B.get(id),xm=M.get(id),xt=T.get(id);
+      if(xm&&xt)out.push(!eq(xm,xb)?xm:xt);
+      else if(xm){if(!xb||!eq(xm,xb))out.push(xm)}
+      else if(xt){if(!xb||!eq(xt,xb))out.push(xt)}}
+    return out;
+  }
+  const obj=x=>x&&typeof x==='object'&&!Array.isArray(x);
+  if(obj(m)&&obj(t)&&(b==null||obj(b))){
+    const out={},ks=new Set([...Object.keys(b||{}),...Object.keys(m),...Object.keys(t)]);
+    for(const k of ks){const vb=(b||{})[k],vm=m[k],vt=t[k];const v=!eq(vm,vb)?vm:vt;if(v!==undefined)out[k]=v}
+    return out;
+  }
+  return null;
+}
 function fusionar(base,mio,suyo){
   const B=new Map((base?.casos||[]).map(c=>[c.id,c])),M=new Map((mio.casos||[]).map(c=>[c.id,c])),S=new Map((suyo?.casos||[]).map(c=>[c.id,c]));
   const out=[],choques=[],deEl=[];
@@ -1521,7 +1697,7 @@ function fusionar(base,mio,suyo){
       const r={},ks=new Set([...Object.keys(b),...Object.keys(m),...Object.keys(t)]);
       for(const k of ks){
         const cm=!eq(m[k],b[k]),ct=!eq(t[k],b[k]);
-        if(cm&&ct&&!eq(m[k],t[k])){r[k]=m[k];choques.push(`${m.jugador||t.jugador} (${k})`)}
+        if(cm&&ct&&!eq(m[k],t[k])){const fl=fusionLista(b[k],m[k],t[k]);if(fl){r[k]=fl;continue}r[k]=m[k];choques.push(`${m.jugador||t.jugador} (${k})`)}
         else{const v=cm?m[k]:t[k];if(v!==undefined)r[k]=v}
       }
       if(!eq(t,b))deEl.push(t.jugador);
