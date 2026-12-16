@@ -964,9 +964,6 @@ function ordenarFicha(){
   const campo=document.createElement('div');campo.className='sec';campo.id='secCampo';
   campo.innerHTML='<h3>Trabajo de campo</h3><p class="hint">Objetivo de la semana para él, lo que registró Catapult y el trabajo que se hizo en cada sesión.</p>';
   [obj,carga].forEach(x=>{const h=x.querySelector(':scope>h3');const h4=document.createElement('h4');h4.className='subt';h4.textContent=h.textContent;h.replaceWith(h4);x.className='subsec';x.removeAttribute('data-fija');campo.appendChild(x)});
-  const man=document.createElement('div');man.className='subsec';man.innerHTML=`<h4 class="subt">Trabajo de campo sin GPS</h4><p class="hint">Lo que hizo en campo sin Catapult (por ejemplo, una pasada con nosotros sin chaleco).</p>
-    <div class="actions" style="align-items:flex-end;margin-top:0"><label class="f">Fecha<input type="date" id="cmFecha" value="${isoD(hoy())}"></label><label class="f" style="flex:1;min-width:240px">Trabajo realizado<input id="cmTxt" placeholder="Ej. 6 × 60 m al 85% + 4 cambios de dirección 45°"></label><button class="btn ghost" id="btnCampoMan">Agregar</button></div><div id="cmList"></div>`;
-  campo.insertBefore(man,carga);
   const panel=vc.querySelector('.panel');panel.after(datos);datos.after(ind);ind.after(campo);
 }
 function renderDStats(c,k){
