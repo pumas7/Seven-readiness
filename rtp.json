@@ -874,7 +874,63 @@
       "umb": {},
       "extra": [],
       "estado": "activo",
-      "creado": "2026-12-02"
+      "creado": "2026-12-02",
+      "tareas": [
+        {
+          "id": "t1797446322569",
+          "t": "evaluar en semana 4",
+          "con": "kine",
+          "cada": 0,
+          "prox": "2026-12-16",
+          "log": [],
+          "activa": false
+        },
+        {
+          "id": "t1797446335569",
+          "t": "plasma",
+          "con": "kine",
+          "cada": 0,
+          "prox": "2026-12-16",
+          "log": [],
+          "activa": false
+        },
+        {
+          "id": "t1797446343536",
+          "t": "ecografia ?",
+          "con": "kine",
+          "cada": 0,
+          "prox": "2026-12-16",
+          "log": [],
+          "activa": false
+        },
+        {
+          "id": "t1797446396782",
+          "t": "evaluacion - semana 4",
+          "con": "staff",
+          "cada": 0,
+          "prox": "2026-12-16",
+          "antes": 7,
+          "log": []
+        },
+        {
+          "id": "t1797446404369",
+          "t": "plasma",
+          "con": "staff",
+          "cada": 0,
+          "prox": "2026-12-16",
+          "antes": 7,
+          "log": []
+        },
+        {
+          "id": "t1797446420468",
+          "t": "primer ecografia",
+          "con": "staff",
+          "cada": 0,
+          "prox": "2026-12-16",
+          "antes": 7,
+          "log": []
+        }
+      ]
     }
   ]
 }
