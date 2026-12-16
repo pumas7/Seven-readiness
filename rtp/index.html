@@ -90,6 +90,13 @@ main{padding:22px 0 60px}
 
 .sec{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px}
 .sec>h3{font-size:15px;color:var(--navy);margin-bottom:2px}
+.sec.plegable>h3.sech{cursor:pointer;user-select:none;display:flex;align-items:center;gap:8px}
+.sec.plegable>h3.sech::before{content:'▾';font-size:13px;color:var(--muted,#7a8a9a);width:12px}
+.sec.plegada>h3.sech::before{content:'▸'}
+.sec.plegada>h3.sech{margin-bottom:0}
+.sec.plegada>:not(.sech){display:none!important}
+.sec.plegada{padding-top:12px;padding-bottom:12px}
+@media print{.sec.plegada>:not(.sech){display:revert!important}}
 .sec>.hint{font-size:12px;color:var(--grey);margin-bottom:12px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px 14px}
 label.f{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--grey)}
@@ -792,6 +799,8 @@ function renderTareas(c){
     :'<tr><td colspan="8" class="muted">Sin recordatorios. Agregá uno abajo.</td></tr>';
 }
 const diaEv=c=>diffD(parseD(c.fecha),hoy());
+/* cirugía: texto para el encabezado ("cirugía 18/03/2026 · día 273 post-cirugía") */
+const cxTxt=c=>c.fecha_cx?`cirugía ${fLarga(parseD(c.fecha_cx))} · día ${diffD(parseD(c.fecha_cx),hoy())} post-cirugía`:'';
 function renderCaseRemoto(c){
   $('#viewCase').innerHTML=`
   <div class="panel">
@@ -805,11 +814,13 @@ function renderCaseRemoto(c){
   <div class="sec">
     <h3>Datos del tratamiento</h3><p class="hint">Rehabilitación a distancia: la hace con su kine en la provincia. No hay carga de Catapult ni fases automáticas; el seguimiento es por la evolución que te pasan y los recordatorios.</p>
     <div class="grid">
+      <label class="f">Estado<select data-f="est_rem">${Object.entries(EST_REM).map(([k,v])=>`<option value="${k}" ${(c.est_rem||'no')===k?'selected':''}>${v}</option>`).join('')}</select></label>
       <label class="f">Dónde se rehabilita<select data-f="modalidad" data-rerender="1"><option value="grupo">Con el equipo</option><option value="remoto" selected>En su provincia (a distancia)</option></select></label>
       <label class="f">Lesión<select data-f="tipo" data-rerender="1">${Object.entries(LESIONES).map(([k,l])=>`<option value="${k}" ${c.tipo===k?'selected':''}>${l.t}</option>`).join('')}</select></label>
       <label class="f">Detalle (grado, estructura)<input data-f="lesion" value="${esc(c.lesion)}"></label>
       <label class="f">Lado<select data-f="lado">${['Izquierdo','Derecho','Bilateral','No aplica'].map(x=>`<option ${c.lado===x?'selected':''}>${x}</option>`).join('')}</select></label>
       <label class="f">Fecha de lesión<input type="date" data-f="fecha" value="${esc(c.fecha)}"></label>
+      <label class="f">Fecha de cirugía<input type="date" data-f="fecha_cx" value="${esc(c.fecha_cx)}"></label>
       <label class="f">Retorno estimado<input type="date" data-f="ret_est" value="${esc(c.ret_est)}"></label>
       <label class="f">Puesto<select data-f="puesto"><option value="">—</option>${['FWDS','BACKS'].map(x=>`<option ${c.puesto===x?'selected':''}>${x}</option>`).join('')}</select></label>
       <label class="f">Provincia / ciudad<input data-f="provincia" value="${esc(c.provincia)}" placeholder="Ej. Tucumán"></label>
@@ -840,25 +851,9 @@ function renderCaseRemoto(c){
     <div class="actions"><button class="btn" id="btnEv">Agregar a la evolución</button></div>
     <div id="evList" style="margin-top:14px"></div>
   </div>
-  <div class="sec">
-    <h3>Estado y decisión</h3><p class="hint" id="decStamp"></p>
-    <div class="twocol">
-      <div>
-        <label class="f">Estado<select data-f="est_rem">${Object.entries(EST_REM).map(([k,v])=>`<option value="${k}" ${(c.est_rem||'no')===k?'selected':''}>${v}</option>`).join('')}</select></label>
-        <label class="f" style="margin-top:10px">Pronóstico<textarea data-f="pron">${esc(c.pron)}</textarea></label>
-        <label class="f" style="margin-top:10px">Recomendación<textarea data-f="recom">${esc(c.recom)}</textarea></label>
-      </div>
-      <div><label class="f">Restricciones / qué falta para sumarse al grupo<textarea data-f="restr" style="min-height:150px">${esc(c.restr)}</textarea></label></div>
-    </div>
-  </div>
-  <div class="sec" id="secInforme">
-    <h3 class="noprint">Informe para cuerpo técnico / médico</h3><p class="hint noprint">Se arma con los datos, la evolución y lo que escribas en Estado y decisión.</p>
-    <div class="report" id="report"></div>
-    <div class="actions">
-      <button class="btn ghost" id="btnPrint">Imprimir informe</button>
-      <button class="btn ok" id="btnAlta">Dar alta</button>
-      <button class="btn danger" id="btnDel">Eliminar tratamiento</button>
-    </div>
+  <div class="actions noprint" style="margin:4px 0 18px">
+    <button class="btn ok" id="btnAlta">Dar alta</button>
+    <button class="btn danger" id="btnDel">Eliminar tratamiento</button>
   </div>`;
   refresh();
 }
@@ -868,25 +863,27 @@ function informeRemoto(c,final){
   const est=final?`Alta el ${fLarga(parseD(c.fecha_alta))}, ${c.dias_baja} días de baja`:EST_REM[c.est_rem||'no'];
   const ret=c.ret_est?` Retorno estimado: ${fLarga(parseD(c.ret_est))}${final?'':` (${diffD(hoy(),parseD(c.ret_est))>=0?'faltan '+diffD(hoy(),parseD(c.ret_est))+' días':'pasado hace '+(-diffD(hoy(),parseD(c.ret_est)))+' días'})`}.`:'';
   const ck=contactoUlt(c,'kine'),cj=contactoUlt(c,'jugador');
-  return `<div class="rep-head"><div><b style="font-size:15px">${esc(c.jugador)}</b> · ${esc(c.puesto||'')}<br><span class="muted">${esc(lesionTxt(c))} · ${esc(c.lado||'')} · lesión ${fLarga(L)}${prev?` · previas: ${esc(prev)}`:''}</span></div>
+  return `<div class="rep-head"><div><b style="font-size:15px">${esc(c.jugador)}</b> · ${esc(c.puesto||'')}<br><span class="muted">${esc(lesionTxt(c))} · ${esc(c.lado||'')} · lesión ${fLarga(L)}${c.fecha_cx?' · cirugía '+fLarga(parseD(c.fecha_cx)):''}${prev?` · previas: ${esc(prev)}`:''}</span></div>
     <div style="text-align:right"><img src="${CREST}" alt=""><br><span class="muted">${final?'Informe de alta':'Día '+diaEv(c)+' post-lesión'}</span></div></div>
     <h4>Estado actual</h4>
     <p><b>${est}</b>. Se rehabilita a distancia${c.provincia?' en '+esc(c.provincia):''}${c.club?' ('+esc(c.club)+')':''}${c.kine_nombre?', con '+esc(c.kine_nombre):''}. Día ${diaEv(c)} (semana ${Math.floor(diaEv(c)/7)+1}).${ret}
     Último contacto con el kine: ${ck?fLarga(parseD(ck.fecha)):'sin registrar'} · con el jugador: ${cj?fLarga(parseD(cj.fecha)):'sin registrar'}.</p>
     ${(c.evolucion||[]).length?`<h4>Evolución reciente</h4><ul>${evOrden(c).slice(0,4).map(e=>`<li><b>${fLarga(parseD(e.fecha))}${e.fuente?' · '+esc(e.fuente):''}${e.dolor!==''&&e.dolor!=null?' · dolor '+esc(e.dolor)+'/10':''}:</b> ${esc([e.hizo,e.fisico&&'Físico: '+e.fisico,e.resp&&'Respuesta: '+e.resp,e.plan&&'Plan: '+e.plan].filter(Boolean).join(' · '))}</li>`).join('')}</ul>`:''}
     ${(c.adjuntos||[]).length?`<h4>Rutinas y evaluaciones recibidas</h4><ul>${[...c.adjuntos].sort((a,b)=>(b.fecha||'').localeCompare(a.fecha||'')).slice(0,6).map(a=>`<li>${fLarga(parseD(a.fecha))} · ${esc(a.tipo)}: ${esc(a.nombre)}${a.nota?' — '+esc(a.nota):''}</li>`).join('')}</ul>`:''}
-    <h4>Pronóstico</h4><p>${esc(c.pron)||'<span class="muted">Sin cargar.</span>'}</p>
-    <h4>Recomendación</h4><p>${esc(c.recom)||'<span class="muted">Sin cargar.</span>'}</p>
+    ${c.pron?`<h4>Pronóstico</h4><p>${esc(c.pron)}</p>`:''}
+    ${c.recom?`<h4>Recomendación</h4><p>${esc(c.recom)}</p>`:''}
     ${!final&&tareasAct(c).filter(esStaff).length?`<h4>Pendientes del staff</h4><ul>${tareasAct(c).filter(esStaff).map(t=>`<li>${esc(t.t)}${t.prox?' · '+fLarga(parseD(t.prox)):''}</li>`).join('')}</ul>`:''}
-    <h4>Qué falta para el alta</h4><p>${esc(c.restr)||'<span class="muted">Sin cargar.</span>'}</p>
+    ${c.restr?`<h4>Qué falta para el alta</h4><p>${esc(c.restr)}</p>`:''}
     <p class="muted" style="font-size:11.5px">Seguimiento a distancia: sin carga de campo ni evaluaciones medidas por el staff. Lo informado surge del kine tratante y del jugador.</p>`;
 }
 function refreshRemoto(c){
   const d=diaEv(c);
-  $('#hMeta').textContent=`${c.puesto||'Sin puesto'} · ${lesionTxt(c)} · ${c.lado||''} · lesión ${fLarga(parseD(c.fecha))}${c.provincia?' · '+c.provincia:''}${c.kine_nombre?' · kine: '+c.kine_nombre:''}`;
+  $('#hMeta').textContent=`${c.puesto||'Sin puesto'} · ${lesionTxt(c)} · ${c.lado||''} · lesión ${fLarga(parseD(c.fecha))}${c.fecha_cx?' · cirugía '+fLarga(parseD(c.fecha_cx)):''}${c.provincia?' · '+c.provincia:''}${c.kine_nombre?' · kine: '+c.kine_nombre:''}`;
   const e=c.est_rem||'no';$('#hState').textContent=EST_REM[e];$('#hState').className='val '+e;
   const r=c.ret_est?diffD(hoy(),parseD(c.ret_est)):null,ck=contactoUlt(c,'kine'),cj=contactoUlt(c,'jugador');
+  const dcx=c.fecha_cx?diffD(parseD(c.fecha_cx),hoy()):null;
   $('#tiempo').innerHTML=`<div><b>Día ${d}</b>semana ${Math.floor(d/7)+1} desde la lesión</div>
+    ${dcx!==null?`<div><b>${fCorta(parseD(c.fecha_cx))}</b>cirugía · día ${dcx} (semana ${Math.floor(dcx/7)+1})</div>`:''}
     <div><b>${c.ret_est?fCorta(parseD(c.ret_est)):'—'}</b>${r===null?'retorno estimado sin cargar':r>=0?`retorno estimado · faltan ${r} días`:`retorno estimado · pasado hace ${-r} días`}</div>
     <div><b>${ck?fCorta(parseD(ck.fecha)):'—'}</b>último contacto con el kine</div>
     <div><b>${cj?fCorta(parseD(cj.fecha)):'—'}</b>último contacto con el jugador</div>`;
@@ -895,9 +892,24 @@ function refreshRemoto(c){
   if(e==='dr')fl.push(['Disponible con riesgo sin evaluación propia','la decisión se apoya en lo que informa el kine provincial; sin carga de campo ni tests medidos por el staff. Riesgo de recidiva mal cuantificado.']);
   $('#flags').innerHTML=fl.map(f=>`<div class="flag"><b>${esc(f[0])}:</b> ${esc(f[1])}</div>`).join('');
   renderTareas(c);renderEv(c);
-  $('#decStamp').textContent=c.dec_act?`Última actualización: ${fLarga(parseD(c.dec_act.fecha))}${c.dec_act.autor?' · '+c.dec_act.autor:''}`:'';
-  $('#report').innerHTML=informeRemoto(c,false);
+  plegar();
 }
+/* Secciones de la ficha plegables. Cada vez que abrís un jugador arrancan cerradas;
+   mientras estás en esa ficha, las que abriste siguen abiertas aunque se redibuje. */
+let PLEG_CASO=null;const PLEG_ABIERTAS=new Set();
+function plegar(){
+  if(PLEG_CASO!==SEL){PLEG_CASO=SEL;PLEG_ABIERTAS.clear()}
+  document.querySelectorAll('#viewCase>.sec').forEach(sec=>{
+    const h=sec.querySelector(':scope>h3');if(!h)return;
+    h.classList.add('sech');sec.classList.add('plegable');
+    sec.classList.toggle('plegada',!PLEG_ABIERTAS.has(h.textContent.trim()));
+  });
+}
+document.addEventListener('click',e=>{
+  const h=e.target.closest('#viewCase>.sec.plegable>h3.sech');if(!h)return;
+  const sec=h.parentElement,k=h.textContent.trim();
+  sec.classList.toggle('plegada');sec.classList.contains('plegada')?PLEG_ABIERTAS.delete(k):PLEG_ABIERTAS.add(k);
+});
 function autorGuardado(){try{return localStorage.getItem('rtp_autor')||''}catch(e){return ''}}
 const evOrden=c=>(c.evolucion||[]).slice().sort((a,b)=>(b.fecha+b.creado).localeCompare(a.fecha+a.creado));
 function renderEv(c){
@@ -993,6 +1005,7 @@ function renderCase(){
       <label class="f">Detalle (grado, estructura)<input data-f="lesion" value="${esc(c.lesion)}"></label>
       <label class="f">Lado<select data-f="lado">${['Izquierdo','Derecho','Bilateral','No aplica'].map(x=>`<option ${c.lado===x?'selected':''}>${x}</option>`).join('')}</select></label>
       <label class="f">Fecha de lesión<input type="date" data-f="fecha" value="${esc(c.fecha)}"></label>
+      <label class="f">Fecha de cirugía<input type="date" data-f="fecha_cx" value="${esc(c.fecha_cx)}"></label>
       <label class="f">Puesto<select data-f="puesto"><option value="">—</option>${['FWDS','BACKS'].map(x=>`<option ${c.puesto===x?'selected':''}>${x}</option>`).join('')}</select></label>
       <label class="f">Batería de evaluación<input value="${esc((BATERIAS[c.bateria]||BATERIAS.otra).tests.length?(BATERIAS[c.bateria]||BATERIAS.otra).t+' (según la lesión)':'Pendiente: cargá los tests a mano')}" disabled></label>
     </div>
@@ -1096,7 +1109,7 @@ function informeHTML(c,k,final){
   const tests=k.tests.map(r=>`<li>${esc(r.t.eq)} ${esc(r.t.test)}: ${r.miss?esc(r.miss):`${r.def!==null?`déficit ${fmt(r.def,1)}% · `:''}${r.pb!==null?`${fmt(r.pb,1)}% del baseline · `:''}${r.met?'en criterio':'fuera de criterio'}`}</li>`).join('');
   const prev=[c.previas,...previasAuto(c)].filter(Boolean).join(' · ');
   const est=final?`Alta el ${fLarga(parseD(c.fecha_alta))}, ${c.dias_baja} días de baja`:ESTADO_TXT[k.estado];
-  return `<div class="rep-head"><div><b style="font-size:15px">${esc(c.jugador)}</b> · ${esc(c.puesto||'')}<br><span class="muted">${esc(lesionTxt(c))} · ${esc(c.lado||'')} · lesión ${fLarga(k.L)}${prev?` · previas: ${esc(prev)}`:''}</span></div>
+  return `<div class="rep-head"><div><b style="font-size:15px">${esc(c.jugador)}</b> · ${esc(c.puesto||'')}<br><span class="muted">${esc(lesionTxt(c))} · ${esc(c.lado||'')} · lesión ${fLarga(k.L)}${c.fecha_cx?' · cirugía '+fLarga(parseD(c.fecha_cx)):''}${prev?` · previas: ${esc(prev)}`:''}</span></div>
     <div style="text-align:right"><img src="${CREST}" alt=""><br><span class="muted">${final?'Informe de alta':'Día '+diffD(k.L,hoy())+' post-lesión'}</span></div></div>
     <h4>Estado actual</h4>
     <p><b>${est}</b>. Readaptación de campo ${Math.round(k.total*100)}%${k.cur?`, fase actual: ${esc(k.cur.t)}`:''} (${FASES.map(f=>`${f.t} ${Math.round(k.fase[f.id]*100)}%`).join(' · ')}). Última semana completa vs objetivo: ${wk}. Contacto: ${CONTACTO[c.contacto||0]}.</p>
@@ -1115,7 +1128,7 @@ function refresh(){
   if(esRemoto(c)){refreshRemoto(c);return}
   renderTareas(c);
   const k=calcular(c);
-  $('#hMeta').textContent=`${c.puesto||'Sin puesto'} · ${lesionTxt(c)} · ${c.lado||''} · lesión ${fLarga(k.L)} · día ${diffD(k.L,hoy())}`;
+  $('#hMeta').textContent=`${c.puesto||'Sin puesto'} · ${lesionTxt(c)} · ${c.lado||''} · lesión ${fLarga(k.L)} · día ${diffD(k.L,hoy())}${c.fecha_cx?' · '+cxTxt(c):''}`;
   $('#hState').textContent=ESTADO_TXT[k.estado];$('#hState').className='val '+k.estado;
   $('#hPct').textContent=`Readaptación ${Math.round(k.total*100)}%`;
   $('#track').innerHTML=FASES.map(f=>{const v=k.fase[f.id];return `<div class="ph ${v>=1?'done':''} ${k.cur===f?'cur':''}"><span class="top" style="background:${f.c}"></span>
@@ -1157,6 +1170,7 @@ function refresh(){
   renderEv(c);
   $('#decStamp').textContent=c.dec_act?`Última actualización: ${fLarga(parseD(c.dec_act.fecha))}${c.dec_act.autor?' · '+c.dec_act.autor:''}`:'';
   $('#report').innerHTML=informeHTML(c,k,false);
+  plegar();
 }
 
 /* celda del resumen semanal: hecho, % (semáforo), barra contra el objetivo de la semana entera y cuánto falta */
