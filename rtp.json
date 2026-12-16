@@ -410,7 +410,7 @@
           "t": "Escribirle al kine",
           "con": "kine",
           "cada": 7,
-          "prox": "2026-12-09",
+          "prox": "2026-12-23",
           "log": [
             {
               "fecha": "2026-11-19",
@@ -419,6 +419,11 @@
             },
             {
               "fecha": "2026-12-02",
+              "autor": "jokin",
+              "nota": ""
+            },
+            {
+              "fecha": "2026-12-16",
               "autor": "jokin",
               "nota": ""
             }
@@ -496,6 +501,19 @@
           "resp": "",
           "plan": "",
           "creado": "2026-12-03T14:52:16.118Z"
+        },
+        {
+          "id": "e1797441560076",
+          "fecha": "2026-12-16",
+          "autor": "jokin",
+          "fuente": "Staff Pumas 7s",
+          "contacto": "kine",
+          "dolor": "",
+          "hizo": "📞 Escribirle al kine",
+          "fisico": "",
+          "resp": "",
+          "plan": "",
+          "creado": "2026-12-16T17:19:20.076Z"
         }
       ],
       "adjuntos": [
