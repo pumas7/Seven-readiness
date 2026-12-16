@@ -983,8 +983,14 @@
           "t": "Escribirle al jugador",
           "con": "jugador",
           "cada": 14,
-          "prox": "2026-12-16",
-          "log": []
+          "prox": "2026-12-30",
+          "log": [
+            {
+              "fecha": "2026-12-16",
+              "autor": "jokin",
+              "nota": ""
+            }
+          ]
         }
       ],
       "evolucion": [
@@ -1000,6 +1006,19 @@
           "resp": "",
           "plan": "",
           "creado": "2026-12-16T18:43:30.916Z"
+        },
+        {
+          "id": "e1797446613282",
+          "fecha": "2026-12-16",
+          "autor": "jokin",
+          "fuente": "Staff Pumas 7s",
+          "contacto": "jugador",
+          "dolor": "",
+          "hizo": "📞 Escribirle al jugador",
+          "fisico": "",
+          "resp": "",
+          "plan": "",
+          "creado": "2026-12-16T18:43:33.282Z"
         }
       ]
     }
