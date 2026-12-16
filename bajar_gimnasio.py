@@ -154,12 +154,27 @@ def parsear_gimnasio(g, pestana=""):
     for i, (n, c) in enumerate(cols):
         cfin = cols[i + 1][1] if i + 1 < len(cols) else c + 7
         previo = [txt(cel(g, r, c)) for r in range(rdia + 1, rf) if txt(cel(g, r, c))]
+        # Lo normal: etiqueta (A1, F1...) bajo "DIA N", ejercicio a la derecha y dosis 3 columnas
+        # después. Si en la hoja la tabla de FUERZA quedó corrida una columna (ej. Sem 22:
+        # ejercicio bajo "DIA N" y la etiqueta en la columna anterior), se detecta y se lee igual.
+        filas_fz = range(rf + 2, rc)
+
+        def n_ejercicios(col):
+            return sum(1 for r in filas_fz
+                       if txt(cel(g, r, col)) and not re.fullmatch(r"(A\d+|F\d+|FINISHER|FIN)", txt(cel(g, r, col)).upper()))
+
+        corr_col = 0
+        if n_ejercicios(c + 1) == 0 and n_ejercicios(c) > 0:
+            corr_col = -1
+            avisos.append(f"{pestana} DIA {n}: la tabla de FUERZA está corrida una columna a la izquierda "
+                          f"(el ejercicio está bajo 'DIA {n}'); se lee igual, pero conviene acomodarla.")
+        clab = c + corr_col
         cab = {c2: txt(cel(g, rf + 1, c2)).upper() for c2 in range(c + 2, cfin)
                if txt(cel(g, rf + 1, c2)).upper().startswith("SEM")}
-        cdos = min(cab) if cab else c + 3
+        cdos = clab + 3 if corr_col else (min(cab) if cab else c + 3)
         bloques, cur = [], None
-        for r in range(rf + 2, rc):
-            lab, ej = txt(cel(g, r, c)).upper(), txt(cel(g, r, c + 1))
+        for r in filas_fz:
+            lab, ej = txt(cel(g, r, clab)).upper(), txt(cel(g, r, clab + 1))
             if lab:
                 cur = {"id": lab, "items": []}
                 bloques.append(cur)
