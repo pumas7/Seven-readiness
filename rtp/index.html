@@ -780,7 +780,7 @@ function tareasDef(cadaK=7,cadaJ=14){const h=isoD(hoy()),n=Date.now();
 const tareasAct=c=>(c.tareas||[]).filter(t=>t.activa!==false);
 const venceEn=t=>t.prox?diffD(hoy(),parseD(t.prox)):null; // < 0 vencida · 0 hoy
 const tareaOn=t=>t.on!==false;
-const pendCaso=c=>tareasAct(c).filter(t=>tareaOn(t)&&t.prox&&venceEn(t)<=(esStaff(t)?(+t.antes||0):0));
+const pendCaso=c=>tareasAct(c).filter(t=>(esRemoto(c)||esStaff(t))&&tareaOn(t)&&t.prox&&venceEn(t)<=(esStaff(t)?(+t.antes||0):0));
 const pendientes=()=>activos().flatMap(c=>pendCaso(c).map(t=>({c,t}))).sort((a,b)=>venceEn(a.t)-venceEn(b.t));
 function tareaPill(t){if(!tareaOn(t))return '<span class="pill p-n">pausado</span>';const d=venceEn(t);if(d===null)return '<span class="pill p-n">sin fecha</span>';
   if(d<0)return `<span class="pill p-r">vencido hace ${-d} día${d<-1?'s':''}</span>`;if(d===0)return '<span class="pill p-a">hoy</span>';
@@ -804,15 +804,15 @@ function renderAvisos(){
     ${tareaPill(t)}<span style="margin-left:auto;display:flex;gap:6px"><button class="btn" style="padding:4px 10px" data-thecho="${c.id}|${t.id}">Hecho</button><button class="btn ghost" style="padding:4px 10px" data-open="${c.id}">Abrir</button></span>
     ${hechoForm(c,t)}</div>`).join('')}</div>`:'';
 }
-function tareasSec(){
-  return `<div class="sec"><h3>Seguimiento y recordatorios</h3><p class="hint">Cada recordatorio tiene una frecuencia (cada cuántos días) y la próxima fecha. Al marcarlo hecho anotás qué hablaron: queda en la evolución y se reprograma solo. Los que vencen aparecen arriba de todo, en Recordatorios. Destildá "Activo" para pausar uno sin borrarlo. Cada 0 = una sola vez.</p>
+function tareasSec(conSeg=true){
+  return `${conSeg?`<div class="sec"><h3>Seguimiento y recordatorios</h3><p class="hint">Cada recordatorio tiene una frecuencia (cada cuántos días) y la próxima fecha. Al marcarlo hecho anotás qué hablaron: queda en la evolución y se reprograma solo. Los que vencen aparecen arriba de todo, en Recordatorios. Destildá "Activo" para pausar uno sin borrarlo. Cada 0 = una sola vez.</p>
     <div class="scroll"><table><thead><tr><th>Activo</th><th>Recordatorio</th><th>Con</th><th>Cada (días)</th><th>Próxima</th><th>Último contacto</th><th>Estado</th><th></th></tr></thead><tbody id="tarBody"></tbody></table></div>
     <div class="actions" style="align-items:flex-end">
       <label class="f">Nuevo recordatorio<input id="ntT" placeholder="Ej. Pedir la eco de control"></label>
       <label class="f">Con<select id="ntCon">${Object.entries(CON_TXT).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></label>
       <label class="f">Cada (días)<input type="number" id="ntCada" min="0" value="0" style="width:80px"></label>
       <label class="f">Primera vez<input type="date" id="ntProx" value="${isoD(hoy())}"></label>
-      <button class="btn ghost" id="btnAddTar">Agregar recordatorio</button></div></div>
+      <button class="btn ghost" id="btnAddTar">Agregar recordatorio</button></div></div>`:''}
   <div class="sec"><h3>Tareas nuestras (staff)</h3><p class="hint">Lo que tenemos que hacer nosotros con este jugador: traerlo a evaluar, pedir estudios, coordinar con el médico. Te avisa arriba, en Recordatorios, los días antes que elijas. Al marcarla hecha queda en la evolución.</p>
     <div class="scroll"><table><thead><tr><th>Tarea</th><th>Fecha</th><th>Avisar antes (días)</th><th>Estado</th><th></th></tr></thead><tbody id="stfBody"></tbody></table></div>
     <div class="actions" style="align-items:flex-end">
@@ -1162,8 +1162,7 @@ function renderCase(){
     <label class="f" style="margin-top:10px">Lesiones previas relevantes
       <input data-f="previas" value="${esc(c.previas)}" placeholder="${esc(previasAuto(c).join(' · ')||'Sin registros previos en el historial')}"></label>
   </div>
-  ${tareasSec()}
-  ${adjSec()}
+  ${tareasSec(false)}
 
   <div class="sec">
     <h3>Evolución</h3><p class="hint">Registro fechado de cada día: qué hizo, cómo respondió y qué sigue. Queda firmado con el nombre de quien lo carga y lo ve todo el equipo.</p>
