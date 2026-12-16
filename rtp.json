@@ -931,6 +931,77 @@
           "log": []
         }
       ]
+    },
+    {
+      "id": "c1797446599238",
+      "jugador": "Luca Juliano",
+      "puesto": "FWDS",
+      "tipo": "isquio",
+      "lesion": "grado 3, desgarro tendon semimembranoso 6cm",
+      "region": "post",
+      "lado": "Izquierdo",
+      "fecha": "2026-11-28",
+      "bateria": "isquio",
+      "checks": {},
+      "pct": {},
+      "contacto": 0,
+      "previas": "",
+      "pron": "",
+      "recom": "",
+      "disp": false,
+      "restr": "",
+      "tests": {},
+      "umb": {},
+      "extra": [],
+      "estado": "activo",
+      "creado": "2026-12-16",
+      "modalidad": "remoto",
+      "est_rem": "no",
+      "provincia": "la plata",
+      "club": "la palta",
+      "kine_nombre": "",
+      "kine_contacto": "",
+      "jug_contacto": "",
+      "ret_est": "",
+      "tareas": [
+        {
+          "id": "t1797446599238",
+          "t": "Escribirle al kine",
+          "con": "kine",
+          "cada": 7,
+          "prox": "2026-12-23",
+          "log": [
+            {
+              "fecha": "2026-12-16",
+              "autor": "jokin",
+              "nota": ""
+            }
+          ]
+        },
+        {
+          "id": "t1797446599239",
+          "t": "Escribirle al jugador",
+          "con": "jugador",
+          "cada": 14,
+          "prox": "2026-12-16",
+          "log": []
+        }
+      ],
+      "evolucion": [
+        {
+          "id": "e1797446610916",
+          "fecha": "2026-12-16",
+          "autor": "jokin",
+          "fuente": "Staff Pumas 7s",
+          "contacto": "kine",
+          "dolor": "",
+          "hizo": "📞 Escribirle al kine",
+          "fisico": "",
+          "resp": "",
+          "plan": "",
+          "creado": "2026-12-16T18:43:30.916Z"
+        }
+      ]
     }
   ]
 }
