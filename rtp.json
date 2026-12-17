@@ -1010,6 +1010,113 @@
           "txt": "x",
           "quien": "jokin"
         }
+      ],
+      "individuales": [
+        {
+          "id": "s1797538911013",
+          "fecha": "2026-12-16",
+          "num": "",
+          "quien": "Tucha",
+          "objetivo": "Activación isométrica, progresas intensidad de los ejercicios de fuerza y CCA + trote por primera vez",
+          "bloques": [
+            {
+              "filas": [
+                {
+                  "ej": "Terapia manual 15' + bici + rolo y movilidad general",
+                  "sr": "",
+                  "carga": ""
+                }
+              ]
+            },
+            {
+              "filas": [
+                {
+                  "ej": "Curl de isquios excentrico c patines",
+                  "sr": "3x8",
+                  "carga": ""
+                },
+                {
+                  "ej": "Puente isquio elevado isometrico a 1P",
+                  "sr": "3X3-5\" x lado",
+                  "carga": ""
+                },
+                {
+                  "ej": "Obeliscos",
+                  "sr": "3x10+10",
+                  "carga": ""
+                }
+              ]
+            },
+            {
+              "filas": [
+                {
+                  "ej": "Peso muerto rumano c barra",
+                  "sr": "3x6/8",
+                  "carga": "80"
+                },
+                {
+                  "ej": "Landing 2P 45cm",
+                  "sr": "3x6",
+                  "carga": ""
+                },
+                {
+                  "ej": "Budas",
+                  "sr": "3x10",
+                  "carga": ""
+                }
+              ]
+            },
+            {
+              "filas": [
+                {
+                  "ej": "Camilla de isquios 2P",
+                  "sr": "3x8",
+                  "carga": "25"
+                },
+                {
+                  "ej": "Skippings + salticado",
+                  "sr": "3x3+3",
+                  "carga": ""
+                },
+                {
+                  "ej": "Neurodinamia",
+                  "sr": "3x6+6",
+                  "carga": ""
+                }
+              ]
+            },
+            {
+              "filas": [
+                {
+                  "ej": "Trote en cinta (1'x1')",
+                  "sr": "16'",
+                  "carga": ""
+                },
+                {
+                  "ej": "Game ready",
+                  "sr": "",
+                  "carga": ""
+                }
+              ]
+            }
+          ],
+          "obs": "Tolera bien la sesión. Leve molestia en el puente isquio elevado 1P y en la flexión final en la CAA.",
+          "creado": "2026-12-17T20:21:51.013Z"
+        }
+      ],
+      "evolucion": [
+        {
+          "id": "es1797538911013",
+          "ind": "s1797538911013",
+          "fecha": "2026-12-16",
+          "autor": "Tucha",
+          "dolor": "",
+          "hizo": "[Sesión individual ] Activación isométrica, progresas intensidad de los ejercicios de fuerza y CCA + trote por primera vez. Terapia manual: Terapia manual 15' + bici + rolo y movilidad general · Bloque 1: Curl de isquios excentrico c patines 3x8, Puente isquio elevado isometrico a 1P 3X3-5\" x lado, Obeliscos 3x10+10 · Bloque 2: Peso muerto rumano c barra 3x6/8 (80), Landing 2P 45cm 3x6, Budas 3x10 · Bloque 3: Camilla de isquios 2P 3x8 (25), Skippings + salticado 3x3+3, Neurodinamia 3x6+6 · Bloque 4: Trote en cinta (1'x1') 16', Game ready",
+          "fisico": "",
+          "resp": "Tolera bien la sesión. Leve molestia en el puente isquio elevado 1P y en la flexión final en la CAA.",
+          "plan": "",
+          "creado": "2026-12-17T20:21:51.013Z"
+        }
       ]
     },
     {
