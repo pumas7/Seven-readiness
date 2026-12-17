@@ -1060,7 +1060,7 @@
       "kine_nombre": "-",
       "kine_contacto": "-",
       "jug_contacto": "",
-      "ret_est": "",
+      "ret_est": "2027-05-07",
       "tareas": [
         {
           "id": "t1797518201689",
@@ -1074,7 +1074,8 @@
               "autor": "jokin",
               "nota": ""
             }
-          ]
+          ],
+          "on": false
         },
         {
           "id": "t1797518201690",
@@ -1088,7 +1089,8 @@
               "autor": "jokin",
               "nota": ""
             }
-          ]
+          ],
+          "on": false
         }
       ],
       "evolucion": [
@@ -1118,7 +1120,8 @@
           "plan": "",
           "creado": "2026-12-17T14:37:09.105Z"
         }
-      ]
+      ],
+      "fecha_cx": "2027-01-07"
     }
   ]
 }
