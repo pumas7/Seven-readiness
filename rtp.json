@@ -1062,7 +1062,7 @@
           "id": "t1797446599239",
           "t": "Escribirle al jugador",
           "con": "jugador",
-          "cada": 14,
+          "cada": 7,
           "prox": "2026-12-30",
           "log": [
             {
