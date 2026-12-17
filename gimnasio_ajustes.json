@@ -7658,13 +7658,27 @@
      "items": [
       {
        "id": "A1",
-       "ej": "ROTACIONES CON KB",
-       "dosis": "3 X 5+5"
+       "ej": "ISO PUSH DE PRESS PLANO",
+       "dosis": "3 X 3\" X 3 · MAXIMA",
+       "series": "",
+       "reps": "3 X 3\" X 3",
+       "carga": "MAXIMA"
+      },
+      {
+       "id": "F1",
+       "ej": "ISOS ADUCCION",
+       "dosis": "15\" · SB MEDIA",
+       "series": "",
+       "reps": "15\"",
+       "carga": "SB MEDIA"
       },
       {
        "id": "F2",
-       "ej": "PRESS PLANO A 1BR MANC + PRESS PLANO BARRA ( ADAPTADO)",
-       "dosis": "3 X 6"
+       "ej": "ISOS FLEXION",
+       "dosis": "15\" · SB MEDIA",
+       "series": "",
+       "reps": "15\"",
+       "carga": "SB MEDIA"
       }
      ]
     },
@@ -7817,7 +7831,224 @@
     }
    ],
    "autor": "jokin",
-   "fecha": "2026-12-17T17:37:34.934Z"
+   "fecha": "2026-12-17T17:58:04.796Z"
+  },
+  "Sem 22|2|cor": {
+   "datos": [
+    {
+     "jugador": "GREGO",
+     "items": [
+      {
+       "id": "A1",
+       "ej": "ISOS 1LS EN PARED",
+       "dosis": "3 X 20\" *(progresar tiempo) · BANDA VERDE"
+      },
+      {
+       "id": "FINISHER",
+       "ej": "BFR CCA",
+       "dosis": ""
+      }
+     ]
+    },
+    {
+     "jugador": "MARTI",
+     "items": [
+      {
+       "id": "A1",
+       "ej": "ISOS 1LS EN PARED",
+       "dosis": "4 X 20\" · *(progresar tiempo)"
+      },
+      {
+       "id": "FINISHER",
+       "ej": "BFR CAMILLA CUADRICEPS",
+       "dosis": ""
+      }
+     ]
+    },
+    {
+     "jugador": "ALVA",
+     "items": [
+      {
+       "id": "A1",
+       "ej": "CCA CON KB DINAMICA",
+       "dosis": "4 X 6 · 12KG",
+       "series": "",
+       "reps": "4 X 6",
+       "carga": "12KG"
+      },
+      {
+       "id": "F1",
+       "ej": "ISOS ABDUCCION",
+       "dosis": "15\" · SB MEDIA",
+       "series": "",
+       "reps": "15\"",
+       "carga": "SB MEDIA"
+      },
+      {
+       "id": "F2",
+       "ej": "ISOS FLEXION",
+       "dosis": "15\" · SB MEDIA",
+       "series": "",
+       "reps": "15\"",
+       "carga": "SB MEDIA"
+      }
+     ]
+    },
+    {
+     "jugador": "PELLAN",
+     "items": [
+      {
+       "id": "A1",
+       "ej": "I-Y-T PARADO + PLANCHA 3 AP.",
+       "dosis": "4 X 3\"+3\"X3 / 3X3-10\" X LADO"
+      },
+      {
+       "id": "F1",
+       "ej": "PREDICADORES EN BANCO C BASTON",
+       "dosis": "4 X 10"
+      },
+      {
+       "id": "F2",
+       "ej": "ROT INT/EXT CODO 90",
+       "dosis": "4 X 3\" + 3\"X3"
+      },
+      {
+       "id": "F3",
+       "ej": "EXCENTRICOS + COLGADO",
+       "dosis": "4 X 6 + 20\""
+      }
+     ]
+    },
+    {
+     "jugador": "JCM",
+     "items": [
+      {
+       "id": "A1",
+       "ej": "ISQUIO C/SB ARRODILLADO",
+       "dosis": "4 X 6+6"
+      },
+      {
+       "id": "F1",
+       "ej": "ISQUIO GHD  1P",
+       "dosis": "4 X15\"+15\""
+      },
+      {
+       "id": "F2",
+       "ej": "OBELISCOS",
+       "dosis": "X 6+6"
+      },
+      {
+       "id": "F3",
+       "ej": "NEURODINAMIA",
+       "dosis": "X 5+5"
+      }
+     ]
+    }
+   ],
+   "base": [
+    {
+     "jugador": "GREGO",
+     "items": [
+      {
+       "id": "A1",
+       "ej": "ISOS 1LS EN PARED",
+       "dosis": "3 X 20\" *(progresar tiempo) · BANDA VERDE"
+      },
+      {
+       "id": "FINISHER",
+       "ej": "BFR CCA",
+       "dosis": ""
+      }
+     ]
+    },
+    {
+     "jugador": "MARTI",
+     "items": [
+      {
+       "id": "A1",
+       "ej": "ISOS 1LS EN PARED",
+       "dosis": "4 X 20\" · *(progresar tiempo)"
+      },
+      {
+       "id": "FINISHER",
+       "ej": "BFR CAMILLA CUADRICEPS",
+       "dosis": ""
+      }
+     ]
+    },
+    {
+     "jugador": "ALVA",
+     "items": [
+      {
+       "id": "A1",
+       "ej": "APOYO FACIAL A 1 BR C/PESO",
+       "dosis": "4 X 3-10\" X LADO"
+      },
+      {
+       "id": "F1",
+       "ej": "Y - T - W",
+       "dosis": "3 X 6"
+      },
+      {
+       "id": "F2",
+       "ej": "ROT EXT C/SB CODO PEGADO",
+       "dosis": "3 X 3\"+3\"X3"
+      }
+     ]
+    },
+    {
+     "jugador": "PELLAN",
+     "items": [
+      {
+       "id": "A1",
+       "ej": "I-Y-T PARADO + PLANCHA 3 AP.",
+       "dosis": "4 X 3\"+3\"X3 / 3X3-10\" X LADO"
+      },
+      {
+       "id": "F1",
+       "ej": "PREDICADORES EN BANCO C BASTON",
+       "dosis": "4 X 10"
+      },
+      {
+       "id": "F2",
+       "ej": "ROT INT/EXT CODO 90",
+       "dosis": "4 X 3\" + 3\"X3"
+      },
+      {
+       "id": "F3",
+       "ej": "EXCENTRICOS + COLGADO",
+       "dosis": "4 X 6 + 20\""
+      }
+     ]
+    },
+    {
+     "jugador": "JCM",
+     "items": [
+      {
+       "id": "A1",
+       "ej": "ISQUIO C/SB ARRODILLADO",
+       "dosis": "4 X 6+6"
+      },
+      {
+       "id": "F1",
+       "ej": "ISQUIO GHD  1P",
+       "dosis": "4 X15\"+15\""
+      },
+      {
+       "id": "F2",
+       "ej": "OBELISCOS",
+       "dosis": "X 6+6"
+      },
+      {
+       "id": "F3",
+       "ej": "NEURODINAMIA",
+       "dosis": "X 5+5"
+      }
+     ]
+    }
+   ],
+   "autor": "jokin",
+   "fecha": "2026-12-17T17:58:04.796Z"
   }
  },
  "bajas": {
