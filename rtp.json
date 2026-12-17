@@ -1029,6 +1029,77 @@
           "creado": "2026-12-16T18:43:33.282Z"
         }
       ]
+    },
+    {
+      "id": "c1797518201688",
+      "jugador": "Ramiro Gonzalez Moran",
+      "puesto": "BACKS",
+      "tipo": "otra",
+      "lesion": "Luxacion codo",
+      "region": "otra",
+      "lado": "Izquierdo",
+      "fecha": "2026-11-28",
+      "bateria": "otra",
+      "checks": {},
+      "pct": {},
+      "contacto": 0,
+      "previas": "",
+      "pron": "",
+      "recom": "",
+      "disp": false,
+      "restr": "",
+      "tests": {},
+      "umb": {},
+      "extra": [],
+      "estado": "activo",
+      "creado": "2026-12-17",
+      "modalidad": "remoto",
+      "est_rem": "no",
+      "provincia": "",
+      "club": "Pucara",
+      "kine_nombre": "-",
+      "kine_contacto": "-",
+      "jug_contacto": "",
+      "ret_est": "",
+      "tareas": [
+        {
+          "id": "t1797518201689",
+          "t": "Escribirle al kine",
+          "con": "kine",
+          "cada": 7,
+          "prox": "2026-12-24",
+          "log": [
+            {
+              "fecha": "2026-12-17",
+              "autor": "jokin",
+              "nota": ""
+            }
+          ]
+        },
+        {
+          "id": "t1797518201690",
+          "t": "Escribirle al jugador",
+          "con": "jugador",
+          "cada": 14,
+          "prox": "2026-12-17",
+          "log": []
+        }
+      ],
+      "evolucion": [
+        {
+          "id": "e1797518225690",
+          "fecha": "2026-12-17",
+          "autor": "jokin",
+          "fuente": "Staff Pumas 7s",
+          "contacto": "kine",
+          "dolor": "",
+          "hizo": "📞 Escribirle al kine",
+          "fisico": "",
+          "resp": "",
+          "plan": "",
+          "creado": "2026-12-17T14:37:05.690Z"
+        }
+      ]
     }
   ]
 }
