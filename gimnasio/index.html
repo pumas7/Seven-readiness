@@ -144,7 +144,7 @@ body.idle .staff,:fullscreen .staff{display:none!important}
 .semtab .cnota{background:rgba(229,72,77,.14);border:1px solid rgba(229,72,77,.5);border-radius:8px;padding:6px 8px;margin-bottom:8px;font-size:13px;line-height:1.35}
 .semtab .cnota b{color:#FF8A8D;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;display:block}
 .semtab .cnota.ok{opacity:.55;border-color:var(--line);background:transparent}
-.sed .r{display:grid;grid-template-columns:56px minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) 32px;grid-template-areas:"a e e e x" "s r r c c";gap:4px;margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.sed .r{display:grid;grid-template-columns:56px minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) 66px;grid-template-areas:"a e e e x" "s r r c c";gap:4px;margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid var(--line)}
 .sed .r>:nth-child(1){grid-area:a}.sed .r>:nth-child(2){grid-area:e}.sed .r>:nth-child(3){grid-area:s}.sed .r>:nth-child(4){grid-area:r}.sed .r>:nth-child(5){grid-area:c}.sed .r>:nth-child(6){grid-area:x}
 .sed .r.hdr{margin-bottom:4px;padding-bottom:2px;row-gap:0}
 .sed .r.hdr span,.ed .player .row.hdr span{font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
@@ -153,6 +153,9 @@ body.idle .staff,:fullscreen .staff{display:none!important}
 .semtab .it .dz .cg{display:inline-block;margin-left:8px;color:var(--sky);font-weight:700}
 .sed input{width:100%;background:var(--panel-2);border:1px solid var(--line);border-radius:6px;padding:5px 6px;font-size:13px;color:var(--fg)}
 .sed .addrow{font-size:12.5px;padding:5px 8px}
+.sed .acc{display:flex;gap:2px}.sed .acc .x{flex:1}
+.cpsel{display:block;margin-top:6px;font-size:11.5px;font-weight:600;background:var(--panel-2);color:var(--sky);border:1px solid var(--line);border-radius:6px;padding:3px 6px;cursor:pointer;max-width:100%}
+th .cpsel{text-transform:none;letter-spacing:0}
 .sedbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:4px 0 10px}
 .sedbar input{background:var(--panel-2);border:1px solid var(--line);border-radius:7px;padding:5px 8px;width:140px;color:var(--fg)}
 .mbox.wide{width:min(1500px,100%)}
@@ -736,9 +739,11 @@ function semanaJugador(jug,soloAnteriores){
   h+=`<div class="semtab"><table><thead><tr><th>Semana</th>${dias.map(d=>`<th>Día ${esc(d)}${p0.dias_semana?.[d]?' · '+esc(cap1(p0.dias_semana[d])):''}</th>`).join('')}</tr></thead><tbody>`;
   filas.forEach((plan,ri)=>{
     const p=DATA.planes[plan],prev=filas[ri+1];
-    h+=`<tr class="${ri===0?'actual':''}"><th>${esc(plan)}<small>${esc(rangoSem(p.semana))}</small></th>`;
+    const cp=soloAnteriores&&SED;
+    h+=`<tr class="${ri===0?'actual':''}"><th>${esc(plan)}<small>${esc(rangoSem(p.semana))}</small>${cp&&dias.some(d=>(itemsDe(plan,d)||[]).length)?cpSel('semw|'+plan,null,true):''}</th>`;
     dias.forEach(d=>{
       const it=itemsDe(plan,d),old=prev?itemsDe(prev,d):null,om=new Map((old||[]).map(i=>[clave(i),i]));
+      if(cp&&it&&it.length)SEM_CP[plan+'|'+d]=it;
       const cn=NOTAS.notas.filter(n=>nnN(n.jugador)===nnN(jug)&&n.dia&&String(n.dia)===String(d)&&(n.semana===p.semana||(ri===0&&!notaHecha(n)&&n.semana<p.semana)));
       const cnH=cn.map(n=>`<div class="cnota${notaHecha(n)?' ok':''}"><b>${notaHecha(n)?'✓ Nota hecha':'⚠ Nota'}${n.semana!==p.semana?' · desde Sem '+n.semana:''}</b>${esc(n.texto)}</div>`).join('');
       if(it===null){h+=`<td class="vacio">${cnH}Sin día en este plan</td>`;return}
@@ -748,7 +753,7 @@ function semanaJugador(jug,soloAnteriores){
         const fin=/^FIN/i.test(i.id);
         const pp=partes(i),sr=pp.series&&pp.reps?`${pp.series} × ${pp.reps}`:(pp.series||pp.reps);
         return `<div class="it ${cls}"><span class="chip ${fin?'fin':i.id?'':'none'}">${esc(fin?'FIN':i.id||'·')}</span><span class="ej">${esc(i.ej)}${cls==='new'?'<em class="mk">nuevo</em>':''}</span><span class="dz">${esc(sr)||'—'}${pp.carga?`<b class="cg">${esc(pp.carga)}</b>`:''}${cls==='chg'?`<em class="mk">antes: ${esc(o.dosis||'—')}</em>`:''}</span></div>`;
-      }).join('')+'</td>';
+      }).join('')+(cp?cpSel('semd|'+plan+'|'+d):'')+'</td>';
     });
     h+='</tr>';
   });
@@ -798,6 +803,24 @@ function abrirSemanaRutina(){
 $('#dlRut').addEventListener('click',e=>{if(e.target.closest('[data-rsem]')&&!EDIT){SEM_N=4;abrirSemanaRutina()}});
 /* ---------- edición semanal de los correctivos de un jugador (todos los días del plan de una vez) ---------- */
 let SED=null; // {jug, dias:{d:[items]}}
+const SEM_CP={}; // plan|día -> ejercicios de semanas anteriores, para copiar al editor
+function cpSel(src,excluir,semana){
+  const p=DATA.planes[PLAN],dias=Object.keys(p.dias).sort((a,b)=>a-b).filter(x=>String(x)!==String(excluir));
+  if(!dias.length&&!semana)return '';
+  return `<select class="cpsel" data-cp="${esc(src)}" aria-label="Copiar"><option value="">⧉ Copiar ${semana?'semana':'día'} a…</option>${semana?'<option value="*">Esta semana (mismos días)</option>':''}${dias.map(x=>`<option value="${esc(x)}">Día ${esc(x)}</option>`).join('')}${!semana&&dias.length>1?'<option value="+">Todos los otros días</option>':''}</select>`;
+}
+function copiar(src,dest){
+  const [t,a,b]=src.split('|');const items=t==='sed'?SED.dias[a]:SEM_CP[a+'|'+b];
+  const dias=Object.keys(DATA.planes[PLAN].dias);
+  const poner=(d,it)=>{SED.dias[d]=clone(it||[]).map(i=>({...i})).map(conPartes)};
+  if(t==='semw'){
+    if(dest==='*'){let n=0;dias.forEach(d=>{const it=SEM_CP[a+'|'+d];if(it&&it.length){poner(d,it);n++}});toast(n?`Copiada ${a} a ${PLAN} (${n} día${n>1?'s':''}). Revisá y guardá.`:'Esa semana no tiene correctivos.');return}
+    const juntos=Object.keys(SEM_CP).filter(k=>k.startsWith(a+'|')).sort().flatMap(k=>SEM_CP[k]);poner(dest,juntos);toast(`Toda ${a} copiada al día ${dest}. Revisá y guardá.`);return}
+  if(!items||!items.length){toast('No hay ejercicios para copiar.',true);return}
+  const ds=dest==='+'?dias.filter(d=>!(t==='sed'&&String(d)===String(a))):[dest];
+  ds.forEach(d=>poner(d,items));
+  toast(`Copiado al ${ds.length>1?'resto de los días':'día '+ds[0]}. Reemplaza lo que había; nada se guarda hasta «Guardar semana».`);
+}
 function semanaEditor(){
   const p=DATA.planes[PLAN],dias=Object.keys(p.dias).sort((a,b)=>a-b);
   const cap1=s=>s?s.charAt(0).toUpperCase()+s.slice(1).replace('miercoles','miércoles').replace('sabado','sábado'):'';
@@ -805,10 +828,10 @@ function semanaEditor(){
   return `<div class="sedbar"><b>Editando ${esc(SED.jug)} · ${esc(PLAN)}</b><label class="note" style="display:flex;gap:6px;align-items:center">Quién edita <input id="sedAut" value="${esc(ls.get('gym_autor')||'')}"></label>
     ${!DEMO&&!ls.get('gh_token')?'<input id="tok" type="password" placeholder="Token de GitHub (el de Carga)" aria-label="Token de GitHub" style="width:230px">':''}
     <button class="btn ghost" data-scancel>Descartar</button><button class="btn gold" data-ssave>Guardar semana</button></div>
-    <div class="semtab sed"><table><thead><tr>${dias.map(d=>`<th>Día ${esc(d)}${p.dias_semana?.[d]?' · '+esc(cap1(p.dias_semana[d])):''}</th>`).join('')}</tr></thead><tbody><tr class="actual">
-    ${dias.map(d=>`<td>${cn(d)}<div class="r hdr"><span>Bloque</span><span>Ejercicio</span><span>Series</span><span>Reps</span><span>Carga / int.</span><span></span></div>${(SED.dias[d]||[]).map((it,j)=>`<div class="r"><input data-sp="${d}.${j}.id" value="${esc(it.id)}" placeholder="A1" aria-label="Bloque"><input data-sp="${d}.${j}.ej" value="${esc(it.ej)}" placeholder="Ejercicio" aria-label="Ejercicio"><input data-sp="${d}.${j}.series" value="${esc(it.series)}" placeholder="—" aria-label="Series"><input data-sp="${d}.${j}.reps" value="${esc(it.reps)}" placeholder="—" aria-label="Repeticiones"><input data-sp="${d}.${j}.carga" value="${esc(it.carga)}" placeholder="—" aria-label="Carga o intensidad"><button class="x" data-sdel="${d}.${j}" aria-label="Borrar ejercicio">✕</button></div>`).join('')}
+    <div class="semtab sed"><table><thead><tr>${dias.map(d=>`<th>Día ${esc(d)}${p.dias_semana?.[d]?' · '+esc(cap1(p.dias_semana[d])):''}${(SED.dias[d]||[]).length?cpSel('sed|'+d,d):''}</th>`).join('')}</tr></thead><tbody><tr class="actual">
+    ${dias.map(d=>`<td>${cn(d)}<div class="r hdr"><span>Bloque</span><span>Ejercicio</span><span>Series</span><span>Reps</span><span>Carga / int.</span><span></span></div>${(SED.dias[d]||[]).map((it,j)=>`<div class="r"><input data-sp="${d}.${j}.id" value="${esc(it.id)}" placeholder="A1" aria-label="Bloque"><input data-sp="${d}.${j}.ej" value="${esc(it.ej)}" placeholder="Ejercicio" aria-label="Ejercicio"><input data-sp="${d}.${j}.series" value="${esc(it.series)}" placeholder="—" aria-label="Series"><input data-sp="${d}.${j}.reps" value="${esc(it.reps)}" placeholder="—" aria-label="Repeticiones"><input data-sp="${d}.${j}.carga" value="${esc(it.carga)}" placeholder="—" aria-label="Carga o intensidad"><span class="acc"><button class="x" data-sdup="${d}.${j}" aria-label="Duplicar ejercicio" title="Duplicar">⧉</button><button class="x" data-sdel="${d}.${j}" aria-label="Borrar ejercicio">✕</button></span></div>`).join('')}
       <button class="addrow" data-sadd="${d}">+ Agregar ejercicio</button></td>`).join('')}</tr></tbody></table></div>
-    <h3 class="sedprev">Semanas anteriores de ${esc(SED.jug)} <small>solo para ver, no se editan</small></h3>
+    <h3 class="sedprev">Semanas anteriores de ${esc(SED.jug)} <small>no se editan · usá «Copiar a…» para traer una semana o un día</small></h3>
     ${semanaJugador(SED.jug,true)}`;
 }
 function editarSemana(jug){
@@ -870,11 +893,13 @@ $('#semBody').addEventListener('click',e=>{
   if(e.target.closest('[data-sdelno]')){$('#delBox').innerHTML='<button class="btn danger" data-sdelj>🗑 Eliminar jugador</button>';return}
   if(e.target.closest('[data-sdelsi]')){const b=e.target.closest('button');b.disabled=true;eliminarJugador().finally(()=>{b.disabled=false});return}
   if(!SED)return;const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.sdel){const [d,j]=b.dataset.sdel.split('.');SED.dias[d].splice(+j,1);$('#semBody').innerHTML=semanaEditor()}
+  if(b.dataset.sdup){const [d,j]=b.dataset.sdup.split('.');SED.dias[d].splice(+j+1,0,{...SED.dias[d][+j]});$('#semBody').innerHTML=semanaEditor()}
+  else if(b.dataset.sdel){const [d,j]=b.dataset.sdel.split('.');SED.dias[d].splice(+j,1);$('#semBody').innerHTML=semanaEditor()}
   else if(b.dataset.sadd){const d=b.dataset.sadd;(SED.dias[d]=SED.dias[d]||[]).push({id:'',ej:'',dosis:'',series:'',reps:'',carga:''});$('#semBody').innerHTML=semanaEditor()}
   else if('scancel' in b.dataset){SED=null;abrirSemana(SEM_JUG)}
   else if('ssave' in b.dataset){b.disabled=true;guardarSemana().finally(()=>{b.disabled=false})}
 });
+$('#semBody').addEventListener('change',e=>{const c=e.target.dataset.cp;if(c===undefined||!SED||!e.target.value)return;const sc=$('#semBody').parentElement?.scrollTop;copiar(c,e.target.value);$('#semBody').innerHTML=semanaEditor();if(sc!=null)$('#semBody').parentElement.scrollTop=sc});
 $('#semBody').addEventListener('input',e=>{const p=e.target.dataset.sp;if(!p||!SED)return;const [d,j,f]=p.split('.');SED.dias[d][+j][f]=e.target.value});
 function abrirSemana(jug){SEM_MODO='jug';SED=null;
   if(!DATA)return;SEM_JUG=jug;
