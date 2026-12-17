@@ -7650,12 +7650,26 @@
       {
        "id": "A1",
        "ej": "ISOS EN CCA",
-       "dosis": "4 X 40\""
+       "dosis": "4 X 45\" · MAX INTENSIDAD",
+       "series": "4",
+       "reps": "45\"",
+       "carga": "MAX INTENSIDAD"
       },
       {
        "id": "F1",
        "ej": "ISOPUSH DE RODILLA",
-       "dosis": "3 X 3\"+3\"X 3"
+       "dosis": "3 X 3\"+3\"X 3 · MAX INTENSIDAD",
+       "series": "3",
+       "reps": "3\"+3\"X 3",
+       "carga": "MAX INTENSIDAD"
+      },
+      {
+       "id": "F2",
+       "ej": "CAIDAS A 2 PIERNAS DE 30CM",
+       "dosis": "4 X 4 · SIN PESO",
+       "series": "",
+       "reps": "4 X 4",
+       "carga": "SIN PESO"
       }
      ]
     },
@@ -7837,7 +7851,7 @@
     }
    ],
    "autor": "jokin",
-   "fecha": "2026-12-17T23:26:56.618Z"
+   "fecha": "2026-12-17T23:57:15.115Z"
   },
   "Sem 22|2|cor": {
    "datos": [
@@ -7867,8 +7881,11 @@
      "items": [
       {
        "id": "A1",
-       "ej": "ISOS 1LS EN PARED",
-       "dosis": "4 X 20\" · *(progresar tiempo)"
+       "ej": "SENTADILLA ISOMETRICA EN PARED",
+       "dosis": "4 X 30\"",
+       "series": "4",
+       "reps": "30\"",
+       "carga": ""
       },
       {
        "id": "FINISHER",
@@ -8060,7 +8077,7 @@
     }
    ],
    "autor": "jokin",
-   "fecha": "2026-12-17T23:26:56.618Z"
+   "fecha": "2026-12-17T23:57:15.115Z"
   },
   "Sem 22|3|cor": {
    "datos": [
@@ -8083,17 +8100,18 @@
       {
        "id": "A1",
        "ej": "ISOS EN CCA",
-       "dosis": "4 X 40\""
+       "dosis": "4 X 45\" · MAX INTENSIDAD",
+       "series": "4",
+       "reps": "45\"",
+       "carga": "MAX INTENSIDAD"
       },
       {
        "id": "F1",
-       "ej": "ISOPUSH DE RODILLA",
-       "dosis": "3 X 3\"+3\"X 3 · GRUPO"
-      },
-      {
-       "id": "F3",
-       "ej": "SKATERS DIAGONES A 2 PIERNAS",
-       "dosis": ""
+       "ej": "CONTROL A 1 PIERNA EN BANCO",
+       "dosis": "3 X 4 X 5 · 10KG",
+       "series": "3",
+       "reps": "4 X 5",
+       "carga": "10KG"
       }
      ]
     },
@@ -8239,7 +8257,7 @@
     }
    ],
    "autor": "jokin",
-   "fecha": "2026-12-17T23:26:56.618Z"
+   "fecha": "2026-12-17T23:57:15.115Z"
   },
   "Sem 22|4|cor": {
    "datos": [
@@ -8268,14 +8286,20 @@
      "jugador": "MARTI",
      "items": [
       {
-       "id": "A1",
-       "ej": "ISOS 1LS EN PARED",
-       "dosis": "4 X 15\""
+       "id": "F1",
+       "ej": "CAMILLA CUADRICEPS ( BAJO EN 5\")",
+       "dosis": "4 X 6 · MAX PESO",
+       "series": "4",
+       "reps": "6",
+       "carga": "MAX PESO"
       },
       {
        "id": "FINISHER",
        "ej": "BFR PRENSA",
-       "dosis": "40KG"
+       "dosis": "50KG",
+       "series": "",
+       "reps": "",
+       "carga": "50KG"
       }
      ]
     },
@@ -8396,7 +8420,7 @@
     }
    ],
    "autor": "jokin",
-   "fecha": "2026-12-17T23:26:56.618Z"
+   "fecha": "2026-12-17T23:57:15.115Z"
   }
  },
  "bajas": {
