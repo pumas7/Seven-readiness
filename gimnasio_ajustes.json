@@ -8049,6 +8049,338 @@
    ],
    "autor": "jokin",
    "fecha": "2026-12-17T17:58:04.796Z"
+  },
+  "Sem 22|3|cor": {
+   "datos": [
+    {
+     "jugador": "GREGO",
+     "items": [
+      {
+       "id": "A1",
+       "ej": "ISOS EN CCA",
+       "dosis": "3 X 45\""
+      },
+      {
+       "id": "F1",
+       "ej": "CONTROLES UNIPODALES",
+       "dosis": "3 X 4"
+      }
+     ]
+    },
+    {
+     "jugador": "MARTI",
+     "items": [
+      {
+       "id": "A1",
+       "ej": "ISOS EN CCA",
+       "dosis": "4 X 40\""
+      },
+      {
+       "id": "F1",
+       "ej": "ISOPUSH DE RODILLA",
+       "dosis": "3 X 3\"+3\"X 3 · GRUPO"
+      },
+      {
+       "id": "F3",
+       "ej": "SKATERS DIAGONES A 2 PIERNAS",
+       "dosis": ""
+      }
+     ]
+    },
+    {
+     "jugador": "ALVA",
+     "items": [
+      {
+       "id": "A1",
+       "ej": "ISO PUSH DE PRESS PLANO",
+       "dosis": "3 X 3\" X 3 · MAXIMA",
+       "series": "",
+       "reps": "3 X 3\" X 3",
+       "carga": "MAXIMA"
+      },
+      {
+       "id": "F1",
+       "ej": "ISOS ADUCCION",
+       "dosis": "15\" · SB MEDIA",
+       "series": "",
+       "reps": "15\"",
+       "carga": "SB MEDIA"
+      },
+      {
+       "id": "F2",
+       "ej": "ISOS FLEXION",
+       "dosis": "15\" · SB MEDIA",
+       "series": "",
+       "reps": "15\"",
+       "carga": "SB MEDIA"
+      }
+     ]
+    },
+    {
+     "jugador": "PELLAN",
+     "items": [
+      {
+       "id": "A1",
+       "ej": "I-Y-T ACOSTADO",
+       "dosis": "4 X 3\"+3\" X3"
+      },
+      {
+       "id": "F1",
+       "ej": "HALOS CON DISCO + ADUCT BANCO C BANDA",
+       "dosis": "4 X 10 / 8+8"
+      },
+      {
+       "id": "F2",
+       "ej": "ROT INT/EXT CODO PEGADO",
+       "dosis": "4 X 3\"+3\" X3"
+      },
+      {
+       "id": "F3",
+       "ej": "EXCENTRICOS + COLGADO",
+       "dosis": "4 X 6 + 20\""
+      }
+     ]
+    },
+    {
+     "jugador": "JCM",
+     "items": [
+      {
+       "id": "A1",
+       "ej": "PUENTE CHINO 1P + PUENTE GLUTEO 1P",
+       "dosis": "4 x 6+6 - 6 (10kg)"
+      }
+     ]
+    }
+   ],
+   "base": [
+    {
+     "jugador": "GREGO",
+     "items": [
+      {
+       "id": "A1",
+       "ej": "ISOS EN CCA",
+       "dosis": "3 X 45\""
+      },
+      {
+       "id": "F1",
+       "ej": "CONTROLES UNIPODALES",
+       "dosis": "3 X 4"
+      }
+     ]
+    },
+    {
+     "jugador": "MARTI",
+     "items": [
+      {
+       "id": "A1",
+       "ej": "ISOS EN CCA",
+       "dosis": "4 X 40\""
+      },
+      {
+       "id": "F1",
+       "ej": "ISOPUSH DE RODILLA",
+       "dosis": "3 X 3\"+3\"X 3 · GRUPO"
+      },
+      {
+       "id": "F3",
+       "ej": "SKATERS DIAGONES A 2 PIERNAS",
+       "dosis": ""
+      }
+     ]
+    },
+    {
+     "jugador": "ALVA",
+     "items": []
+    },
+    {
+     "jugador": "PELLAN",
+     "items": [
+      {
+       "id": "A1",
+       "ej": "I-Y-T ACOSTADO",
+       "dosis": "4 X 3\"+3\" X3"
+      },
+      {
+       "id": "F1",
+       "ej": "HALOS CON DISCO + ADUCT BANCO C BANDA",
+       "dosis": "4 X 10 / 8+8"
+      },
+      {
+       "id": "F2",
+       "ej": "ROT INT/EXT CODO PEGADO",
+       "dosis": "4 X 3\"+3\" X3"
+      },
+      {
+       "id": "F3",
+       "ej": "EXCENTRICOS + COLGADO",
+       "dosis": "4 X 6 + 20\""
+      }
+     ]
+    },
+    {
+     "jugador": "JCM",
+     "items": [
+      {
+       "id": "A1",
+       "ej": "PUENTE CHINO 1P + PUENTE GLUTEO 1P",
+       "dosis": "4 x 6+6 - 6 (10kg)"
+      }
+     ]
+    }
+   ],
+   "autor": "jokin",
+   "fecha": "2026-12-17T17:59:02.013Z"
+  },
+  "Sem 22|4|cor": {
+   "datos": [
+    {
+     "jugador": "GREGO",
+     "items": [
+      {
+       "id": "A1",
+       "ej": "ISOS 1LS EN PARED",
+       "dosis": "3 X 15\""
+      },
+      {
+       "id": "FINISHER",
+       "ej": "BFR PRENSA",
+       "dosis": "120KG"
+      }
+     ]
+    },
+    {
+     "jugador": "MARTI",
+     "items": [
+      {
+       "id": "A1",
+       "ej": "ISOS 1LS EN PARED",
+       "dosis": "4 X 15\""
+      },
+      {
+       "id": "FINISHER",
+       "ej": "BFR PRENSA",
+       "dosis": "40KG"
+      }
+     ]
+    },
+    {
+     "jugador": "ALVA",
+     "items": [
+      {
+       "id": "A1",
+       "ej": "CCA CON KB DINAMICA",
+       "dosis": "4 X 6 · 12KG",
+       "series": "",
+       "reps": "4 X 6",
+       "carga": "12KG"
+      },
+      {
+       "id": "F1",
+       "ej": "ISOS ABDUCCION",
+       "dosis": "15\" · SB MEDIA",
+       "series": "",
+       "reps": "15\"",
+       "carga": "SB MEDIA"
+      },
+      {
+       "id": "F2",
+       "ej": "ISOS FLEXION",
+       "dosis": "15\" · SB MEDIA",
+       "series": "",
+       "reps": "15\"",
+       "carga": "SB MEDIA"
+      }
+     ]
+    },
+    {
+     "jugador": "PELLAN",
+     "items": [
+      {
+       "id": "A1",
+       "ej": "I-Y-T REVERSO",
+       "dosis": "4 X 3\"+3\"X3"
+      },
+      {
+       "id": "F1",
+       "ej": "MOVILIDAD OH COMPLETA C SB",
+       "dosis": "4 X 10"
+      },
+      {
+       "id": "F2",
+       "ej": "ROT INT/EXT CODO 90",
+       "dosis": "4 X 3\" + 3\"X3"
+      },
+      {
+       "id": "F3",
+       "ej": "EXCENTRICOS + COLGADO",
+       "dosis": "4 X 6 + 20\""
+      }
+     ]
+    }
+   ],
+   "base": [
+    {
+     "jugador": "GREGO",
+     "items": [
+      {
+       "id": "A1",
+       "ej": "ISOS 1LS EN PARED",
+       "dosis": "3 X 15\""
+      },
+      {
+       "id": "FINISHER",
+       "ej": "BFR PRENSA",
+       "dosis": "120KG"
+      }
+     ]
+    },
+    {
+     "jugador": "MARTI",
+     "items": [
+      {
+       "id": "A1",
+       "ej": "ISOS 1LS EN PARED",
+       "dosis": "4 X 15\""
+      },
+      {
+       "id": "FINISHER",
+       "ej": "BFR PRENSA",
+       "dosis": "40KG"
+      }
+     ]
+    },
+    {
+     "jugador": "ALVA",
+     "items": []
+    },
+    {
+     "jugador": "PELLAN",
+     "items": [
+      {
+       "id": "A1",
+       "ej": "I-Y-T REVERSO",
+       "dosis": "4 X 3\"+3\"X3"
+      },
+      {
+       "id": "F1",
+       "ej": "MOVILIDAD OH COMPLETA C SB",
+       "dosis": "4 X 10"
+      },
+      {
+       "id": "F2",
+       "ej": "ROT INT/EXT CODO 90",
+       "dosis": "4 X 3\" + 3\"X3"
+      },
+      {
+       "id": "F3",
+       "ej": "EXCENTRICOS + COLGADO",
+       "dosis": "4 X 6 + 20\""
+      }
+     ]
+    }
+   ],
+   "autor": "jokin",
+   "fecha": "2026-12-17T17:59:02.013Z"
   }
  },
  "bajas": {
