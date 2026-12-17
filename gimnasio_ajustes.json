@@ -7628,13 +7628,19 @@
      "items": [
       {
        "id": "A1",
-       "ej": "ISOS EN CCA",
-       "dosis": "3 X 45\""
+       "ej": "ISOMETRICOS EN PARED",
+       "dosis": "30\"",
+       "series": "",
+       "reps": "30\"",
+       "carga": ""
       },
       {
        "id": "F1",
-       "ej": "CONTROLES UNIPODALES",
-       "dosis": "3 X 4"
+       "ej": "CAIDAS DE 45 CM",
+       "dosis": "4 X 4 · 5KG",
+       "series": "",
+       "reps": "4 X 4",
+       "carga": "5KG"
       }
      ]
     },
@@ -7831,7 +7837,7 @@
     }
    ],
    "autor": "jokin",
-   "fecha": "2026-12-17T17:58:04.796Z"
+   "fecha": "2026-12-17T23:26:56.618Z"
   },
   "Sem 22|2|cor": {
    "datos": [
@@ -7840,13 +7846,19 @@
      "items": [
       {
        "id": "A1",
-       "ej": "ISOS 1LS EN PARED",
-       "dosis": "3 X 20\" *(progresar tiempo) · BANDA VERDE"
+       "ej": "CONTROLES A 1P EN BANCO CON PESO",
+       "dosis": "4 X 5 · 10KG",
+       "series": "",
+       "reps": "4 X 5",
+       "carga": "10KG"
       },
       {
-       "id": "FINISHER",
-       "ej": "BFR CCA",
-       "dosis": ""
+       "id": "FIN",
+       "ej": "CAMILLA DE CUADRICEPS",
+       "dosis": "4 X 6 ( BAJO EN 5\") · MAX CANT DE PESO",
+       "series": "",
+       "reps": "4 X 6 ( BAJO EN 5\")",
+       "carga": "MAX CANT DE PESO"
       }
      ]
     },
@@ -8048,7 +8060,7 @@
     }
    ],
    "autor": "jokin",
-   "fecha": "2026-12-17T17:58:04.796Z"
+   "fecha": "2026-12-17T23:26:56.618Z"
   },
   "Sem 22|3|cor": {
    "datos": [
@@ -8057,13 +8069,11 @@
      "items": [
       {
        "id": "A1",
-       "ej": "ISOS EN CCA",
-       "dosis": "3 X 45\""
-      },
-      {
-       "id": "F1",
-       "ej": "CONTROLES UNIPODALES",
-       "dosis": "3 X 4"
+       "ej": "DESCENSO DE CAJON CON PESO",
+       "dosis": "4 X 5 · 10KG",
+       "series": "",
+       "reps": "4 X 5",
+       "carga": "10KG"
       }
      ]
     },
@@ -8229,7 +8239,7 @@
     }
    ],
    "autor": "jokin",
-   "fecha": "2026-12-17T17:59:02.013Z"
+   "fecha": "2026-12-17T23:26:56.618Z"
   },
   "Sem 22|4|cor": {
    "datos": [
@@ -8237,14 +8247,20 @@
      "jugador": "GREGO",
      "items": [
       {
-       "id": "A1",
-       "ej": "ISOS 1LS EN PARED",
-       "dosis": "3 X 15\""
+       "id": "F1",
+       "ej": "NORIDCOS INVERSOS",
+       "dosis": "3 X 3",
+       "series": "",
+       "reps": "3 X 3",
+       "carga": ""
       },
       {
-       "id": "FINISHER",
-       "ej": "BFR PRENSA",
-       "dosis": "120KG"
+       "id": "FIN",
+       "ej": "CAMILLA DE CUADRICEPS",
+       "dosis": "4 X 6 ( BAJO EN 5\") · MAX CANT DE PESO",
+       "series": "",
+       "reps": "4 X 6 ( BAJO EN 5\")",
+       "carga": "MAX CANT DE PESO"
       }
      ]
     },
@@ -8380,7 +8396,7 @@
     }
    ],
    "autor": "jokin",
-   "fecha": "2026-12-17T17:59:02.013Z"
+   "fecha": "2026-12-17T23:26:56.618Z"
   }
  },
  "bajas": {
