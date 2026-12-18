@@ -7657,7 +7657,7 @@
       },
       {
        "id": "F1",
-       "ej": "ISOPUSH DE RODILLA",
+       "ej": "ISOPUSH DE RODILLA EN RACK",
        "dosis": "3 X 3\"+3\"X 3"
       },
       {
@@ -7848,7 +7848,7 @@
     }
    ],
    "autor": "jokin",
-   "fecha": "2026-12-18T00:02:14.001Z"
+   "fecha": "2026-12-18T00:11:38.515Z"
   },
   "Sem 22|2|cor": {
    "datos": [
@@ -8107,7 +8107,7 @@
       },
       {
        "id": "F1",
-       "ej": "ISOPUSH DE RODILLA",
+       "ej": "ISOPUSH DE RODILLA EN CAMILLA DE CUADRICEPS",
        "dosis": "3 X 3\"+3\"X 3 · GRUPO"
       }
      ]
@@ -8254,7 +8254,7 @@
     }
    ],
    "autor": "jokin",
-   "fecha": "2026-12-18T00:02:14.001Z"
+   "fecha": "2026-12-18T00:11:38.515Z"
   },
   "Sem 22|4|cor": {
    "datos": [
