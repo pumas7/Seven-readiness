@@ -7629,17 +7629,17 @@
       {
        "id": "A1",
        "ej": "ISOMETRICOS EN PARED",
-       "dosis": "40\"",
-       "series": "",
+       "dosis": "4 X 40\"",
+       "series": "4",
        "reps": "40\"",
        "carga": ""
       },
       {
        "id": "F1",
        "ej": "CAIDAS DE 45 CM",
-       "dosis": "4 X 4 · 5KG",
-       "series": "",
-       "reps": "4 X 4",
+       "dosis": "4 X 4 + 4 · 5KG",
+       "series": "4",
+       "reps": "4 + 4",
        "carga": "5KG"
       }
      ]
@@ -7848,7 +7848,7 @@
     }
    ],
    "autor": "jokin",
-   "fecha": "2026-12-18T00:12:05.466Z"
+   "fecha": "2026-12-18T00:13:17.681Z"
   },
   "Sem 22|2|cor": {
    "datos": [
