@@ -8284,11 +8284,11 @@
      "items": [
       {
        "id": "A1",
-       "ej": "CONTROLES A 1 PIERNA",
-       "dosis": "4 X 5 · 10KG",
+       "ej": "CAMILLA CUADRICEPS ( BAJANDO EN 5\")",
+       "dosis": "4 X 5 · MAX PESO",
        "series": "4",
        "reps": "5",
-       "carga": "10KG"
+       "carga": "MAX PESO"
       },
       {
        "id": "FINISHER",
@@ -8417,7 +8417,7 @@
     }
    ],
    "autor": "jokin",
-   "fecha": "2026-12-18T00:02:14.001Z"
+   "fecha": "2026-12-18T00:02:46.835Z"
   }
  },
  "bajas": {
