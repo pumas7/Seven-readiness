@@ -7629,9 +7629,9 @@
       {
        "id": "A1",
        "ej": "ISOMETRICOS EN PARED",
-       "dosis": "30\"",
+       "dosis": "40\"",
        "series": "",
-       "reps": "30\"",
+       "reps": "40\"",
        "carga": ""
       },
       {
@@ -7848,7 +7848,7 @@
     }
    ],
    "autor": "jokin",
-   "fecha": "2026-12-18T00:11:38.515Z"
+   "fecha": "2026-12-18T00:12:05.466Z"
   },
   "Sem 22|2|cor": {
    "datos": [
