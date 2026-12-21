@@ -590,7 +590,15 @@ $('#btnSave').onclick=async()=>{
                              .filter(p=>p.jugador.trim()&&(p.items.length||yaEstaban.has(nk(p.jugador))));
   const k=ajKey(PLAN,DIA,VISTA);const v={datos,base:seccion(PLAN,DIA,VISTA,true).datos,autor,fecha:new Date().toISOString()};
   PEND.set={[k]:v};PEND.del=[];AJ.ajustes[k]=v;
-  if(await persistir()){salirEdicion();toast('Guardado. Las dos pantallas ya lo muestran.');bc?.postMessage({t:'aj',aj:AJ})}
+  // si agregaste a alguien que estaba dado de baja, se reactiva (si no, quedaría oculto por la baja)
+  const react=[];
+  if(VISTA==='cor')datos.forEach(p=>{if(!p.items.length)return;const b=bajaDe(PLAN,p.jugador);if(!b)return;
+    const bk=Object.keys(AJ.bajas||{}).find(x=>AJ.bajas[x]===b);if(bk&&!react.includes(bk))react.push(bk)});
+  const prevB=AJ.bajas;
+  if(react.length){PEND.bajas={};AJ.bajas={...AJ.bajas};react.forEach(x=>{PEND.bajas[x]=null;delete AJ.bajas[x]})}
+  if(await persistir()){const nom=react.map(x=>prevB[x].jugador).join(', ');salirEdicion();
+    toast(react.length?`Guardado. ${nom} estaba dado de baja: quedó reactivado.`:'Guardado. Las dos pantallas ya lo muestran.');bc?.postMessage({t:'aj',aj:AJ})}
+  else if(react.length)AJ.bajas=prevB;
 };
 $('#btnReset').onclick=async()=>{
   // vuelve a la hoja y corta el arrastre de la semana anterior para este día
