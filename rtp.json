@@ -982,7 +982,14 @@
           "cada": 0,
           "prox": "2026-12-18",
           "antes": 1,
-          "log": []
+          "log": [
+            {
+              "fecha": "2026-12-21",
+              "autor": "Tucha",
+              "nota": "Aplicación correcta, contacto con el médico y planificamos una nueva aplicación previa la siguiente gira"
+            }
+          ],
+          "activa": false
         },
         {
           "id": "t1797446420468",
@@ -1116,6 +1123,19 @@
           "resp": "Tolera bien la sesión. Leve molestia en el puente isquio elevado 1P y en la flexión final en la CAA.",
           "plan": "",
           "creado": "2026-12-17T20:21:51.013Z"
+        },
+        {
+          "id": "e1797848545552",
+          "fecha": "2026-12-21",
+          "autor": "Tucha",
+          "fuente": "Staff Pumas 7s",
+          "contacto": "staff",
+          "dolor": "",
+          "hizo": "✔ Tto PRP: Aplicación correcta, contacto con el médico y planificamos una nueva aplicación previa la siguiente gira",
+          "fisico": "",
+          "resp": "",
+          "plan": "",
+          "creado": "2026-12-21T10:22:25.552Z"
         }
       ]
     },
