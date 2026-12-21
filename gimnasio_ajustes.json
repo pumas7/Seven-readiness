@@ -8591,6 +8591,35 @@
        "carga": "-"
       }
      ]
+    },
+    {
+     "jugador": "GARZA",
+     "items": [
+      {
+       "id": "A1",
+       "ej": "PRONO - SUPINACION CON BASTON",
+       "dosis": "4 X 10 · -",
+       "series": "4",
+       "reps": "10",
+       "carga": "-"
+      },
+      {
+       "id": "F1",
+       "ej": "FLEXO EXTENSION CON BASTON",
+       "dosis": "4 X 10 · -",
+       "series": "4",
+       "reps": "10",
+       "carga": "-"
+      },
+      {
+       "id": "F2",
+       "ej": "PLANCHA ALTA",
+       "dosis": "4 X 10\"",
+       "series": "4",
+       "reps": "10\"",
+       "carga": ""
+      }
+     ]
     }
    ],
    "base": [
@@ -8719,10 +8748,35 @@
        "dosis": "3X5"
       }
      ]
+    },
+    {
+     "jugador": "TOTO ",
+     "items": [
+      {
+       "id": "A1",
+       "ej": "LACROSSE + TOALLA",
+       "dosis": "3X15+15"
+      },
+      {
+       "id": "F1",
+       "ej": "PUENTE ISQUIO ELEVADO 1P",
+       "dosis": "3X3-10\" X LADO"
+      },
+      {
+       "id": "F2",
+       "ej": "CONTROLES UNIPODALES PARED C DISCO",
+       "dosis": "3X8+8 10KG"
+      },
+      {
+       "id": "F3",
+       "ej": "PRENSA 1P",
+       "dosis": "3X8+8 (RIR 1)"
+      }
+     ]
     }
    ],
    "autor": "jokin",
-   "fecha": "2026-12-21T12:31:42.667Z"
+   "fecha": "2026-12-21T13:21:40.753Z"
   },
   "Sem 23|2|cor": {
    "datos": [
@@ -8875,6 +8929,35 @@
        "carga": "banda"
       }
      ]
+    },
+    {
+     "jugador": "GARZA",
+     "items": [
+      {
+       "id": "A1",
+       "ej": "PRONO - SUPINACION CON BASTON",
+       "dosis": "",
+       "series": "4",
+       "reps": "10",
+       "carga": "-"
+      },
+      {
+       "id": "F1",
+       "ej": "FLEXO EXTENSION CON BASTON",
+       "dosis": "",
+       "series": "4",
+       "reps": "10",
+       "carga": "-"
+      },
+      {
+       "id": "F2",
+       "ej": "PLANCHA BANCA",
+       "dosis": "4 X 15\"",
+       "series": "4",
+       "reps": "15\"",
+       "carga": ""
+      }
+     ]
     }
    ],
    "base": [
@@ -9021,7 +9104,7 @@
     }
    ],
    "autor": "jokin",
-   "fecha": "2026-12-21T12:41:03.720Z"
+   "fecha": "2026-12-21T13:21:40.753Z"
   },
   "Sem 23|3|cor": {
    "datos": [
@@ -9164,6 +9247,35 @@
        "carga": "-"
       }
      ]
+    },
+    {
+     "jugador": "GARZA",
+     "items": [
+      {
+       "id": "A1",
+       "ej": "PRONO - SUPINACION CON BASTON",
+       "dosis": "",
+       "series": "4",
+       "reps": "10",
+       "carga": "-"
+      },
+      {
+       "id": "F1",
+       "ej": "FLEXO EXTENSION CON BASTON",
+       "dosis": "",
+       "series": "4",
+       "reps": "10",
+       "carga": "-"
+      },
+      {
+       "id": "F2",
+       "ej": "PLANCHA ALTA",
+       "dosis": "",
+       "series": "4",
+       "reps": "10\"",
+       "carga": ""
+      }
+     ]
     }
    ],
    "base": [
@@ -9284,7 +9396,7 @@
     }
    ],
    "autor": "jokin",
-   "fecha": "2026-12-21T12:41:03.720Z"
+   "fecha": "2026-12-21T13:21:40.753Z"
   },
   "Sem 23|4|cor": {
    "datos": [
@@ -9404,6 +9516,35 @@
        "carga": "banda"
       }
      ]
+    },
+    {
+     "jugador": "GARZA",
+     "items": [
+      {
+       "id": "A1",
+       "ej": "PRONO - SUPINACION CON BASTON",
+       "dosis": "",
+       "series": "4",
+       "reps": "10",
+       "carga": "-"
+      },
+      {
+       "id": "F1",
+       "ej": "FLEXO EXTENSION CON BASTON",
+       "dosis": "",
+       "series": "4",
+       "reps": "10",
+       "carga": "-"
+      },
+      {
+       "id": "F2",
+       "ej": "PLANCHA BANCA",
+       "dosis": "",
+       "series": "4",
+       "reps": "15\"",
+       "carga": ""
+      }
+     ]
     }
    ],
    "base": [
@@ -9505,7 +9646,7 @@
     }
    ],
    "autor": "jokin",
-   "fecha": "2026-12-21T12:41:03.720Z"
+   "fecha": "2026-12-21T13:21:40.753Z"
   }
  },
  "bajas": {
@@ -9518,14 +9659,6 @@
    "semana": 19,
    "autor": "jokin",
    "fecha": "2026-11-24T08:05:04.950Z"
-  },
-  "GARZA": {
-   "jugador": "GARZA",
-   "alias": [],
-   "desde": "Sem 21 Post CT",
-   "semana": 21,
-   "autor": "jokin",
-   "fecha": "2026-12-10T12:15:15.621Z"
   },
   "JOYA": {
    "jugador": "JOYA",
