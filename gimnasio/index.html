@@ -243,6 +243,7 @@ body.idle .pdfbtn{visibility:hidden}
   <button class="btn" id="btnAct" title="Bajar ya la rutina y los correctivos de la hoja del PF">↻ Actualizar hoja</button>
   <button class="btn" id="btnNotas">Notas</button>
   <button class="btn" id="btnEdit">Editar</button>
+  <button class="btn" id="btnJug" title="Agregar un jugador a los correctivos y armarle la semana completa">+ Jugador</button>
   <div class="seg" role="group" aria-label="Tamaño de letra"><button id="zMenos" title="Letra más chica">A−</button><button id="zMas" title="Letra más grande">A+</button></div>
   <button class="btn" id="btnFull">Pantalla completa</button>
   <a class="btn ghost" href="../">← Inicio</a>
@@ -455,6 +456,7 @@ function render(){
   $('#btnNotas').classList.toggle('hay',!!nv&&!na);$('#btnNotas').classList.toggle('alarma',!!na);
   $('#btnNotas').title=na?`${na} nota${na>1?'s':''} para modificar en el Día ${DIA}`:'';
   $('#dlRut').hidden=VISTA!=='rut'||!!EDIT;
+  $('#btnJug').hidden=VISTA!=='cor'||!!EDIT;
 }
 const NOMBRE_BLOQUE={A:'Activación',F:'Fuerza'};
 function gymDelDia(){
@@ -868,9 +870,16 @@ async function guardarSemana(eliminar){
   if(!Object.keys(PEND.set).length){toast('No cambiaste nada.');SED=null;abrirSemana(SEM_JUG);return}
   if(!DEMO&&!ls.get('gh_token')&&!$('#tok')?.value?.trim()){toast('Pegá el token de GitHub para guardar.',true);return}
   const n=Object.keys(PEND.set).length;
-  if(await persistir()){
+  // si estaba dado de baja y le cargaste ejercicios, se reactiva (si no, quedaría oculto)
+  let reactB=null;const bj=!eliminar&&bajaDe(PLAN,SED.jug);
+  if(bj&&Object.values(SED.dias).some(it=>it.map(cerrarPartes).some(i=>i.ej||i.dosis))){
+    const bk=Object.keys(AJ.bajas||{}).find(x=>AJ.bajas[x]===bj);
+    if(bk){reactB=AJ.bajas;PEND.bajas={[bk]:null};AJ.bajas={...AJ.bajas};delete AJ.bajas[bk]}
+  }
+  if(!(await persistir())){if(reactB)AJ.bajas=reactB;return}
+  {
     if(eliminar){toast(`${SED.jug} eliminado de los ${n} día${n>1?'s':''} de ${PLAN}.`);SED=null;bc?.postMessage({t:'aj',aj:AJ});if(!EDIT)render();$('#semModal').hidden=true;return}
-    toast(`Guardado: ${n} día${n>1?'s':''} de ${SED.jug}.`);SED=null;bc?.postMessage({t:'aj',aj:AJ});if(!EDIT)render();abrirSemana(SEM_JUG)}
+    toast(`Guardado: ${n} día${n>1?'s':''} de ${SED.jug}.${reactB?' Estaba dado de baja: quedó reactivado.':''}`);SED=null;bc?.postMessage({t:'aj',aj:AJ});if(!EDIT)render();abrirSemana(SEM_JUG)}
 }
 /* eliminar un jugador de todos los días del plan (pide confirmar en dos toques, sin cuadros del navegador) */
 function pedirEliminar(){
@@ -912,6 +921,21 @@ $('#semBody').addEventListener('click',e=>{
 });
 $('#semBody').addEventListener('change',e=>{const c=e.target.dataset.cp;if(c===undefined||!SED||!e.target.value)return;const sc=$('#semBody').parentElement?.scrollTop;copiar(c,e.target.value);$('#semBody').innerHTML=semanaEditor();if(sc!=null)$('#semBody').parentElement.scrollTop=sc});
 $('#semBody').addEventListener('input',e=>{const p=e.target.dataset.sp;if(!p||!SED)return;const [d,j,f]=p.split('.');SED.dias[d][+j][f]=e.target.value});
+/* + Jugador: pide el nombre y abre directo el editor de la semana completa de ese jugador */
+$('#btnJug').onclick=()=>{
+  if(EDIT){toast('Terminá primero la edición de la pantalla.',true);return}
+  if(!DATA)return;SEM_MODO='jug';SED=null;
+  $('#semTit').textContent='Agregar jugador';
+  $('#semSub').textContent=`Escribí el nombre como figura en la hoja y armale todos los días de ${PLAN}.`;
+  $('#semBody').innerHTML=`<div class="sedbar"><label class="note" style="display:flex;gap:8px;align-items:center">Jugador <input id="njNom" list="njList" autocomplete="off" style="width:220px" aria-label="Nombre del jugador"></label><datalist id="njList">${jugadoresConocidos().map(j=>`<option value="${esc(j)}">`).join('')}</datalist><button class="btn gold" data-njok>Armar la semana</button></div>`;
+  $('#semModal').hidden=false;setTimeout(()=>$('#njNom')?.focus(),30);
+};
+function nuevoJugadorOk(){
+  const nom=($('#njNom')?.value||'').trim().toUpperCase();if(!nom){toast('Escribí el nombre del jugador.',true);return}
+  SEM_JUG=nom;$('#semTit').textContent=nom+' · semana completa';editarSemana(nom);
+}
+$('#semBody').addEventListener('click',e=>{if(e.target.closest('[data-njok]'))nuevoJugadorOk()});
+$('#semBody').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='njNom'){e.preventDefault();nuevoJugadorOk()}});
 function abrirSemana(jug){SEM_MODO='jug';SED=null;
   if(!DATA)return;SEM_JUG=jug;
   $('#semTit').textContent=jug+' · semana completa';
