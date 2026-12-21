@@ -8418,6 +8418,266 @@
    ],
    "autor": "jokin",
    "fecha": "2026-12-18T00:02:46.835Z"
+  },
+  "Sem 23|1|cor": {
+   "datos": [
+    {
+     "jugador": "GREGO",
+     "items": [
+      {
+       "id": "A1",
+       "ej": "ISOMETRICOS EN PARED",
+       "dosis": "4 X 40\"",
+       "series": "4",
+       "reps": "40\"",
+       "carga": ""
+      },
+      {
+       "id": "F1",
+       "ej": "CAIDAS DE 45 CM",
+       "dosis": "4 X 4 + 4 · 5KG",
+       "series": "4",
+       "reps": "4 + 4",
+       "carga": "5KG"
+      }
+     ]
+    },
+    {
+     "jugador": "MARTI",
+     "items": [
+      {
+       "id": "A1",
+       "ej": "ISOS EN CCA",
+       "dosis": "4 X 45\" · MAX INTENSIDD",
+       "series": "4",
+       "reps": "45\"",
+       "carga": "MAX INTENSIDD"
+      },
+      {
+       "id": "F1",
+       "ej": "ISOPUSH DE RODILLA EN RACK",
+       "dosis": "3 X 3\"+3\"X 3"
+      },
+      {
+       "id": "F2",
+       "ej": "CAIDAS DE 30CM A 1 P",
+       "dosis": "4 X 4 X 4",
+       "series": "4",
+       "reps": "4 X 4",
+       "carga": ""
+      }
+     ]
+    },
+    {
+     "jugador": "ALVA",
+     "items": [
+      {
+       "id": "A1",
+       "ej": "ISO PUSH DE PRESS PLANO",
+       "dosis": "3 X 3\" X 3 · MAXIMA",
+       "series": "",
+       "reps": "3 X 3\" X 3",
+       "carga": "MAXIMA"
+      },
+      {
+       "id": "F1",
+       "ej": "ISOS ADUCCION",
+       "dosis": "15\" · SB MEDIA",
+       "series": "",
+       "reps": "15\"",
+       "carga": "SB MEDIA"
+      },
+      {
+       "id": "F2",
+       "ej": "ISOS FLEXION",
+       "dosis": "15\" · SB MEDIA",
+       "series": "",
+       "reps": "15\"",
+       "carga": "SB MEDIA"
+      }
+     ]
+    },
+    {
+     "jugador": "PELLAN",
+     "items": [
+      {
+       "id": "A1",
+       "ej": "I-Y-T PARADO",
+       "dosis": "4 X 3\"+3\"X3"
+      },
+      {
+       "id": "F1",
+       "ej": "ROT INT/EXT CODO PEGADO",
+       "dosis": "4 X 3\"+3\" X3"
+      },
+      {
+       "id": "F2",
+       "ej": "ADUCTORES PAL LARGA",
+       "dosis": "4 X 30\""
+      },
+      {
+       "id": "F3",
+       "ej": "ECCENTRICOS + COLGADO",
+       "dosis": "4 X 6 + 20\""
+      }
+     ]
+    },
+    {
+     "jugador": "JCM",
+     "items": [
+      {
+       "id": "A1",
+       "ej": "PUENTE ISQUIO ELEVADO 1P + BUDAS",
+       "dosis": "3X8+8 + 10"
+      },
+      {
+       "id": "F1",
+       "ej": "RDL SPLIT MANCUERNAS + NEURODINAMIA",
+       "dosis": "3X6+6 + 6+6"
+      },
+      {
+       "id": "F2",
+       "ej": "BUENOS DIAS C BARRA + SLR DINAMICO",
+       "dosis": "3X8 + 10+10"
+      },
+      {
+       "id": "F3",
+       "ej": "NORDICOS C SB",
+       "dosis": "3X5"
+      }
+     ]
+    }
+   ],
+   "base": [
+    {
+     "jugador": "GREGO",
+     "items": [
+      {
+       "id": "A1",
+       "ej": "ISOMETRICOS EN PARED",
+       "dosis": "4 X 40\"",
+       "series": "4",
+       "reps": "40\"",
+       "carga": ""
+      },
+      {
+       "id": "F1",
+       "ej": "CAIDAS DE 45 CM",
+       "dosis": "4 X 4 + 4 · 5KG",
+       "series": "4",
+       "reps": "4 + 4",
+       "carga": "5KG"
+      }
+     ]
+    },
+    {
+     "jugador": "MARTI",
+     "items": [
+      {
+       "id": "A1",
+       "ej": "ISOS EN CCA",
+       "dosis": "4 X 45\" · MAX INTENSIDD",
+       "series": "4",
+       "reps": "45\"",
+       "carga": "MAX INTENSIDD"
+      },
+      {
+       "id": "F1",
+       "ej": "ISOPUSH DE RODILLA EN RACK",
+       "dosis": "3 X 3\"+3\"X 3"
+      },
+      {
+       "id": "F2",
+       "ej": "CAIDAS DE 30CM A 1 P",
+       "dosis": "4 X 4 X 4",
+       "series": "4",
+       "reps": "4 X 4",
+       "carga": ""
+      }
+     ]
+    },
+    {
+     "jugador": "ALVA",
+     "items": [
+      {
+       "id": "A1",
+       "ej": "ISO PUSH DE PRESS PLANO",
+       "dosis": "3 X 3\" X 3 · MAXIMA",
+       "series": "",
+       "reps": "3 X 3\" X 3",
+       "carga": "MAXIMA"
+      },
+      {
+       "id": "F1",
+       "ej": "ISOS ADUCCION",
+       "dosis": "15\" · SB MEDIA",
+       "series": "",
+       "reps": "15\"",
+       "carga": "SB MEDIA"
+      },
+      {
+       "id": "F2",
+       "ej": "ISOS FLEXION",
+       "dosis": "15\" · SB MEDIA",
+       "series": "",
+       "reps": "15\"",
+       "carga": "SB MEDIA"
+      }
+     ]
+    },
+    {
+     "jugador": "PELLAN",
+     "items": [
+      {
+       "id": "A1",
+       "ej": "I-Y-T PARADO",
+       "dosis": "4 X 3\"+3\"X3"
+      },
+      {
+       "id": "F1",
+       "ej": "ROT INT/EXT CODO PEGADO",
+       "dosis": "4 X 3\"+3\" X3"
+      },
+      {
+       "id": "F2",
+       "ej": "ADUCTORES PAL LARGA",
+       "dosis": "4 X 30\""
+      },
+      {
+       "id": "F3",
+       "ej": "ECCENTRICOS + COLGADO",
+       "dosis": "4 X 6 + 20\""
+      }
+     ]
+    },
+    {
+     "jugador": "JCM",
+     "items": [
+      {
+       "id": "A1",
+       "ej": "PUENTE ISQUIO ELEVADO 1P + BUDAS",
+       "dosis": "3X8+8 + 10"
+      },
+      {
+       "id": "F1",
+       "ej": "RDL SPLIT MANCUERNAS + NEURODINAMIA",
+       "dosis": "3X6+6 + 6+6"
+      },
+      {
+       "id": "F2",
+       "ej": "BUENOS DIAS C BARRA + SLR DINAMICO",
+       "dosis": "3X8 + 10+10"
+      },
+      {
+       "id": "F3",
+       "ej": "NORDICOS C SB",
+       "dosis": "3X5"
+      }
+     ]
+    }
+   ],
+   "autor": "jokin",
+   "fecha": "2026-12-21T12:25:39.367Z"
   }
  },
  "bajas": {
