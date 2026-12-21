@@ -8546,6 +8546,51 @@
        "dosis": "3X5"
       }
      ]
+    },
+    {
+     "jugador": "TOTO",
+     "items": [
+      {
+       "id": "A1",
+       "ej": "Isos me isquio sentado ( como la evaluacióm)",
+       "dosis": "4 X 15\" · max int.",
+       "series": "4",
+       "reps": "15\"",
+       "carga": "max int."
+      },
+      {
+       "id": "F1",
+       "ej": "Pendulos",
+       "dosis": "4 X 6+6 · kb",
+       "series": "4",
+       "reps": "6+6",
+       "carga": "kb"
+      },
+      {
+       "id": "F2",
+       "ej": "Knee iso push",
+       "dosis": "3 X 3x3\"+3\" · max intensidad",
+       "series": "3",
+       "reps": "3x3\"+3\"",
+       "carga": "max intensidad"
+      },
+      {
+       "id": "F3",
+       "ej": "Descenso de cabeza humeral frontal",
+       "dosis": "4 X 6+6 · banda",
+       "series": "4",
+       "reps": "6+6",
+       "carga": "banda"
+      },
+      {
+       "id": "F4",
+       "ej": "Pogos reactivos a 1p",
+       "dosis": "4 X 8+8 · -",
+       "series": "4",
+       "reps": "8+8",
+       "carga": "-"
+      }
+     ]
     }
    ],
    "base": [
@@ -8677,7 +8722,7 @@
     }
    ],
    "autor": "jokin",
-   "fecha": "2026-12-21T12:28:38.115Z"
+   "fecha": "2026-12-21T12:31:42.667Z"
   }
  },
  "bajas": {
