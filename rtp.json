@@ -494,7 +494,7 @@
           "t": "Escribirle al jugador",
           "con": "jugador",
           "cada": 14,
-          "prox": "2026-12-17",
+          "prox": "2027-01-05",
           "log": [
             {
               "fecha": "2026-11-19",
@@ -505,6 +505,11 @@
               "fecha": "2026-12-03",
               "autor": "jokin",
               "nota": ""
+            },
+            {
+              "fecha": "2026-12-22",
+              "autor": "Tucha",
+              "nota": "Le sacaron los puntos, viene avanzando muy bien, marcha casi normal. Me comenta que no viene haciendo nada de NMES ni trabajos de CCA. Hablo con el kinesiologo también."
             }
           ]
         }
@@ -574,6 +579,19 @@
           "resp": "",
           "plan": "",
           "creado": "2026-12-16T17:19:20.076Z"
+        },
+        {
+          "id": "e1797958026915",
+          "fecha": "2026-12-22",
+          "autor": "Tucha",
+          "fuente": "Staff Pumas 7s",
+          "contacto": "jugador",
+          "dolor": "",
+          "hizo": "📞 Escribirle al jugador: Le sacaron los puntos, viene avanzando muy bien, marcha casi normal. Me comenta que no viene haciendo nada de NMES ni trabajos de CCA. Hablo con el kinesiologo también.",
+          "fisico": "",
+          "resp": "",
+          "plan": "",
+          "creado": "2026-12-22T16:47:06.915Z"
         }
       ],
       "adjuntos": [
