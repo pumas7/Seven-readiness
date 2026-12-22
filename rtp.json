@@ -470,7 +470,7 @@
           "t": "Escribirle al kine",
           "con": "kine",
           "cada": 7,
-          "prox": "2026-12-23",
+          "prox": "2026-12-29",
           "log": [
             {
               "fecha": "2026-11-19",
@@ -486,6 +486,11 @@
               "fecha": "2026-12-16",
               "autor": "jokin",
               "nota": ""
+            },
+            {
+              "fecha": "2026-12-22",
+              "autor": "Tucha",
+              "nota": "Evolución esperada y favorable, casi marcha normal. Extensión pasiva de 0˚ y flexión pasiva de 100˚."
             }
           ]
         },
@@ -592,6 +597,19 @@
           "resp": "",
           "plan": "",
           "creado": "2026-12-22T16:47:06.915Z"
+        },
+        {
+          "id": "e1797958090132",
+          "fecha": "2026-12-22",
+          "autor": "Tucha",
+          "fuente": "Staff Pumas 7s",
+          "contacto": "kine",
+          "dolor": "",
+          "hizo": "📞 Escribirle al kine: Evolución esperada y favorable, casi marcha normal. Extensión pasiva de 0˚ y flexión pasiva de 100˚.",
+          "fisico": "",
+          "resp": "",
+          "plan": "",
+          "creado": "2026-12-22T16:48:10.132Z"
         }
       ],
       "adjuntos": [
